@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Angka Satu Tools — Toolkit Jualan Digital (GRATIS)</title>
+<style>
+  :root{
+    --navy:#0a1230; --navy2:#0e1a42; --card:#14204d; --card2:#18265c;
+    --border:#2a3a7d; --gold:#e8b84b; --gold2:#f5d67b; --gold-dark:#8a6a1d;
+    --text:#eef1fb; --muted:#a7b0d0; --green:#3ecf8e; --red:#ff7a7a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#0a1230 0%,#0d183f 45%,#0a1230 100%);
+    min-height:100vh; padding-bottom:104px;
+  }
+  header.top{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 16px;
+    background:rgba(10,18,48,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .badge-a1{
+    width:44px; height:44px; flex:0 0 44px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg,var(--gold2),var(--gold) 55%,#c9932b);
+    color:#241a02; font-weight:800; font-size:19px; letter-spacing:.5px;
+    box-shadow:0 4px 14px rgba(232,184,75,.35);
+  }
+  .brand h1{margin:0; font-size:17px; letter-spacing:1.2px; line-height:1.15;}
+  .brand h1 .gold{color:var(--gold);}
+  .brand p{margin:2px 0 0; font-size:12px; color:var(--muted);}
+  .version-badge{
+    margin-left:auto; flex:0 0 auto;
+    border:1px solid var(--gold); color:var(--gold);
+    font-size:11px; font-weight:700; letter-spacing:1px;
+    padding:5px 10px; border-radius:999px;
+  }
+  main{max-width:720px; margin:0 auto; padding:18px 16px 8px;}
+  section.panel{display:none; animation:fadeIn .25s ease;}
+  section.panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  section.panel h2{margin:4px 0 6px; font-size:21px;}
+  section.panel h2 .gold{color:var(--gold);}
+  .desc{margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.55;}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px; margin-bottom:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  label{display:block; font-size:13px; font-weight:600; margin:0 0 6px; color:var(--gold2);}
+  .field{margin-bottom:14px;}
+  .field:last-child{margin-bottom:0;}
+  input[type="text"],input[type="number"],input[type="tel"],select,textarea{
+    width:100%; padding:12px 13px; font-size:16px; color:var(--text);
+    background:#0b1533; border:1px solid var(--border); border-radius:11px;
+    outline:none; font-family:inherit;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(232,184,75,.18);}
+  textarea{resize:vertical; min-height:84px; line-height:1.5;}
+  .hint{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.45;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; cursor:pointer; font-family:inherit; font-weight:700;
+    font-size:15px; padding:13px 18px; border-radius:12px;
+    transition:transform .08s ease, opacity .15s ease; text-decoration:none;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-gold{background:linear-gradient(145deg,var(--gold2),var(--gold) 60%,#d29f33); color:#241a02; box-shadow:0 6px 18px rgba(232,184,75,.30);}
+  .btn-ghost{background:transparent; color:var(--gold2); border:1px solid var(--border);}
+  .btn-block{width:100%;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn-row .btn{flex:1 1 auto;}
+  .results{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+  .result-item{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:13px 14px;
+  }
+  .result-text{white-space:pre-wrap; line-height:1.55; font-size:15px; word-break:break-word;}
+  .result-actions{display:flex; gap:8px; margin-top:11px; flex-wrap:wrap;}
+  .btn-small{
+    font-size:13px; font-weight:700; padding:8px 14px; border-radius:9px;
+    border:1px solid var(--border); background:#0b1533; color:var(--gold2);
+    cursor:pointer; font-family:inherit;
+  }
+  .btn-small:active{transform:scale(.97);}
+  .btn-small.danger{color:var(--red);}
+  .style-tag{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.6px;
+    color:#241a02; background:linear-gradient(145deg,var(--gold2),var(--gold));
+    padding:3px 9px; border-radius:999px; margin-bottom:8px; text-transform:uppercase;
+  }
+  .empty{
+    text-align:center; color:var(--muted); font-size:14px; line-height:1.6;
+    padding:26px 16px; border:1px dashed var(--border); border-radius:var(--radius);
+  }
+  .msg-error{
+    display:none; background:rgba(255,122,122,.12); border:1px solid rgba(255,122,122,.45);
+    color:#ffb3b3; font-size:14px; line-height:1.5;
+    padding:11px 13px; border-radius:11px; margin-top:12px;
+  }
+  .price-big{font-size:30px; font-weight:800; color:var(--gold); margin:2px 0;}
+  .kv{display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); font-size:14px;}
+  .kv:last-child{border-bottom:none;}
+  .kv .k{color:var(--muted);} .kv .v{font-weight:700; text-align:right;}
+  .kv .v.green{color:var(--green);}
+  table.sim{width:100%; border-collapse:collapse; margin-top:6px; font-size:14px;}
+  table.sim th,table.sim td{padding:9px 8px; border-bottom:1px solid var(--border); text-align:right;}
+  table.sim th:first-child,table.sim td:first-child{text-align:left;}
+  table.sim th{color:var(--gold2); font-size:12px; letter-spacing:.5px; text-transform:uppercase;}
+  table.sim td.green{color:var(--green); font-weight:700;}
+  .lock-wrap{text-align:center; padding:34px 18px;}
+  .lock-icon{font-size:52px; margin-bottom:10px;}
+  .lock-wrap h2{margin-bottom:8px;}
+  .lock-wrap p{color:var(--muted); line-height:1.65; font-size:15px; margin:0 auto 20px; max-width:440px;}
+  .lock-price{color:var(--gold); font-weight:800;}
+  nav.bottom{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:flex; overflow-x:auto; scrollbar-width:none;
+    background:rgba(11,19,51,.97); backdrop-filter:blur(8px);
+    border-top:1px solid var(--border);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  nav.bottom::-webkit-scrollbar{display:none;}
+  nav.bottom button{
+    flex:1 0 auto; min-width:70px; background:none; border:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:7px 6px 5px; border-radius:11px; color:var(--muted);
+    font-family:inherit; position:relative;
+  }
+  nav.bottom button .ico{font-size:20px; line-height:1;}
+  nav.bottom button .lbl{font-size:11px; font-weight:600; white-space:nowrap;}
+  nav.bottom button.active{color:var(--gold); background:rgba(232,184,75,.10);}
+  nav.bottom button .pro-dot{
+    position:absolute; top:3px; right:10px; font-size:10px;
+  }
+  footer{
+    text-align:center; color:var(--muted); font-size:13px;
+    padding:22px 16px 6px; line-height:1.6;
+  }
+  footer a{color:var(--gold); font-weight:700; text-decoration:none;}
+  .item-row{display:grid; grid-template-columns:1fr 62px 108px 38px; gap:8px; margin-bottom:9px; align-items:center;}
+  .item-row input{padding:10px 9px; font-size:15px;}
+  .btn-del{
+    width:38px; height:42px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--border); background:#0b1533; color:var(--red);
+    font-size:16px; font-family:inherit;
+  }
+  .invoice-preview{
+    background:#ffffff; color:#1a1f36; border-radius:var(--radius);
+    padding:22px 20px; margin-top:16px; box-shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  .invoice-preview .inv-head{display:flex; justify-content:space-between; gap:14px; border-bottom:2px solid #e8b84b; padding-bottom:12px; margin-bottom:14px;}
+  .invoice-preview .inv-store{font-size:19px; font-weight:800; color:#0a1230;}
+  .invoice-preview .inv-title{font-size:13px; font-weight:800; letter-spacing:2px; color:#8a6a1d; text-align:right;}
+  .invoice-preview .inv-meta{font-size:12.5px; color:#5a6285; text-align:right; margin-top:3px; line-height:1.5;}
+  .invoice-preview .inv-buyer{font-size:13.5px; margin-bottom:12px; line-height:1.55;}
+  .invoice-preview .inv-buyer b{color:#0a1230;}
+  .invoice-preview table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .invoice-preview th{text-align:left; color:#8a6a1d; font-size:11.5px; letter-spacing:.6px; text-transform:uppercase; padding:7px 6px; border-bottom:1px solid #e3e6f2;}
+  .invoice-preview td{padding:8px 6px; border-bottom:1px solid #eef0f7; vertical-align:top;}
+  .invoice-preview .num{text-align:right; white-space:nowrap;}
+  .invoice-preview .inv-totals{margin-top:12px; margin-left:auto; width:min(280px,100%); font-size:13.5px;}
+  .invoice-preview .inv-totals .trow{display:flex; justify-content:space-between; padding:5px 0;}
+  .invoice-preview .inv-totals .grand{border-top:2px solid #e8b84b; margin-top:6px; padding-top:9px; font-weight:800; font-size:16px; color:#0a1230;}
+  .invoice-preview .inv-foot{margin-top:18px; font-size:12.5px; color:#5a6285; text-align:center; line-height:1.6;}
+  .link-output{
+    background:#0b1533; border:1px solid var(--border); border-radius:11px;
+    padding:12px 13px; font-size:14px; word-break:break-all; line-height:1.55; color:var(--gold2);
+  }
+  .fav-meta{display:flex; align-items:center; gap:8px; margin-bottom:7px;}
+  .fav-date{font-size:12px; color:var(--muted);}
+  @media (min-width:640px){
+    .brand h1{font-size:19px;}
+    nav.bottom{justify-content:center;}
+    nav.bottom button{flex:0 0 auto; min-width:84px;}
+  }
+  @media print{
+    body{background:#fff; padding-bottom:0;}
+    header.top, nav.bottom, footer, .no-print{display:none !important;}
+    main{max-width:none; padding:0;}
+    section.panel{display:none !important;}
+    #sec-invoice{display:block !important;}
+    #sec-invoice .card, #sec-invoice h2, #sec-invoice .desc{display:none !important;}
+    .invoice-preview{box-shadow:none; border-radius:0; margin:0; padding:8px 4px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="badge-a1">A1</div>
+  <div class="brand">
+    <h1>ANGKA SATU <span class="gold">TOOLS</span></h1>
+    <p>Toolkit Jualan Digital</p>
+  </div>
+  <div class="version-badge">GRATIS</div>
+</header>
+
+<main>
+
+  <!-- ===== HOOK ===== -->
+  <section class="panel active" id="sec-hook">
+    <h2>Generator <span class="gold">Hook</span></h2>
+    <p class="desc">Kalimat pembuka yang membuat orang berhenti scroll. Isi topik atau produkmu, pilih kategori, lalu salin hook yang paling cocok untuk postinganmu.</p>
+    <div class="card">
+      <div class="field">
+        <label for="hookTopik">Topik / produkmu</label>
+        <input type="text" id="hookTopik" placeholder="Contoh: worksheet anak, template prompt AI, warung kopi">
+      </div>
+      <div class="field">
+        <label for="hookKategori">Kategori</label>
+        <select id="hookKategori"></select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" id="btnHookBuat" type="button">Buat 10 Hook</button>
+        <button class="btn btn-ghost" id="btnHookAcak" type="button" style="display:none;">🎲 Acak Lagi</button>
+      </div>
+    </div>
+    <div class="results" id="hookResults"></div>
+  </section>
+
+  <!-- ===== CAPTION ===== -->
+  <section class="panel" id="sec-caption">
+    <h2>Generator <span class="gold">Caption</span></h2>
+    <p class="desc">Lima caption siap copy-paste untuk Threads, TikTok, atau Instagram — gaya santai, edukasi, storytelling, promo, dan tanya-jawab.</p>
+    <div class="card">
+      <div class="field">
+        <label for="capProduk">Nama produk</label>
+        <input type="text" id="capProduk" placeholder="Contoh: 100+ Template Prompt Gemini">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="capHarga">Harga</label>
+          <input type="text" id="capHarga" inputmode="numeric" placeholder="Contoh: 19000">
+        </div>
+        <div class="field">
+          <label for="capLink">Link toko (opsional)</label>
+          <input type="text" id="capLink" placeholder="Kosongkan = link di bio">
+        </div>
+      </div>
+      <div class="field">
+        <label for="capManfaat">Manfaat utama</label>
+        <input type="text" id="capManfaat" placeholder="Contoh: membantu bikin konten 3x lebih cepat">
+        <div class="hint">Tulis sebagai frasa kerja, misalnya "membantu anak fokus belajar 15 menit sehari".</div>
+      </div>
+      <button class="btn btn-gold btn-block" id="btnCaptionBuat" type="button">Buat 5 Caption</button>
+      <div class="msg-error" id="capError"></div>
+    </div>
+    <div class="results" id="captionResults"></div>
+  </section>
+
+  <!-- ===== HARGA ===== -->
+  <section class="panel" id="sec-harga">
+    <h2>Kalkulator <span class="gold">Harga</span></h2>
+    <p class="desc">Tentukan harga jual dari modal, target margin, dan fee platform — lengkap dengan simulasi keuntungan 10, 50, dan 100 penjualan.</p>
+    <div class="card">
+      <div class="field">
+        <label for="hargaModal">Modal / biaya per produk (Rp)</label>
+        <input type="number" id="hargaModal" inputmode="numeric" min="0" placeholder="Contoh: 5000">
+        <div class="hint">Untuk produk digital, isi biaya per penjualan di luar fee platform (mis. biaya tools per produk). Boleh 0.</div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="hargaMargin">Target margin (%)</label>
+          <input type="number" id="hargaMargin" inputmode="decimal" min="0" max="99" value="50">
+        </div>
+        <div class="field">
+          <label for="hargaFee">Fee platform (%)</label>
+          <input type="number" id="hargaFee" inputmode="decimal" min="0" max="99" value="5">
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:14px;">Fee Lynk.id paket Basic adalah 5%. Margin dihitung dari harga jual.</div>
+      <button class="btn btn-gold btn-block" id="btnHargaHitung" type="button">Hitung Harga</button>
+      <div class="msg-error" id="hargaError"></div>
+    </div>
+    <div id="hargaResults"></div>
+  </section>
+
+  <!-- ===== DESKRIPSI ===== -->
+  <section class="panel" id="sec-deskripsi">
+    <h2>Generator <span class="gold">Deskripsi Produk</span></h2>
+    <p class="desc">Deskripsi terformat siap tempel di halaman produk Lynk.id: pembuka masalah, solusi, daftar isi, harga, dan ajakan membeli.</p>
+    <div class="card">
+      <div class="field">
+        <label for="deskNama">Nama produk</label>
+        <input type="text" id="deskNama" placeholder="Contoh: Worksheet Anak — 100+ Lembar Aktivitas TK &amp; SD">
+      </div>
+      <div class="field">
+        <label for="deskMasalah">Masalah pembeli</label>
+        <textarea id="deskMasalah" placeholder="Contoh: Anak cepat bosan belajar huruf, buku tebal langsung ditutup, yang dibuka malah HP."></textarea>
+      </div>
+      <div class="field">
+        <label for="deskIsi">Isi produk (satu baris per poin)</label>
+        <textarea id="deskIsi" placeholder="25 lembar mewarnai&#10;13 lembar huruf A-Z&#10;15 lembar maze seru"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="deskHarga">Harga (Rp)</label>
+          <input type="text" id="deskHarga" inputmode="numeric" placeholder="Contoh: 19000">
+        </div>
+        <div class="field">
+          <label for="deskCoret">Harga coret (opsional)</label>
+          <input type="text" id="deskCoret" inputmode="numeric" placeholder="Contoh: 29000">
+        </div>
+      </div>
+      <button class="btn btn-gold btn-block" id="btnDeskripsiBuat" type="button">Buat Deskripsi</button>
+      <div class="msg-error" id="deskError"></div>
+    </div>
+    <div class="results" id="deskripsiResults"></div>
+  </section>
+
+
+
+  <!-- ===== TERKUNCI (versi Gratis) ===== -->
+  <section class="panel" id="sec-lock">
+    <div class="card lock-wrap">
+      <div class="lock-icon">🔒</div>
+      <h2 id="lockTitle">Fitur Pro</h2>
+      <p id="lockDesc"></p>
+      <p>Semua fitur Pro terbuka sekali bayar <span class="lock-price">Rp49.000</span> — lifetime, tanpa langganan.</p>
+      <a class="btn btn-gold" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Lihat Versi Pro di Lynk.id</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Versi Gratis — fitur lengkap ada di versi Pro: <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">lynk.id/angkasatoe</a></footer>
+
+<nav class="bottom" id="bottomNav" aria-label="Navigasi fitur"></nav>
+<script>
+'use strict';
+
+/* ===== Data dari build.py ===== */
+var IS_PRO = false;
+var HOOKS = {"Umum Jualan": ["Jujur ya, {topik} ini awalnya kubuat buat dipakai sendiri. Ternyata banyak yang butuh juga.", "3 kesalahan yang bikin {topik} kamu sepi pembeli (nomor 2 paling sering kejadian).", "Kenapa {topik} yang bagus bisa kalah laku dari yang biasa aja? Ini alasannya:", "Berhenti jualan {topik} dengan cara lama. Coba cara ini:", "Kalau {topik} kamu belum ada yang beli, cek 5 hal ini dulu sebelum menyerah.", "Dulu aku kira jualan {topik} itu soal harga murah. Ternyata bukan.", "Satu kalimat yang mengubah cara aku menawarkan {topik}:", "Pembeli {topik} nggak peduli fitur. Mereka peduli ini:", "7 hari pertama jualan {topik}: ini yang kulakukan, ini yang kusesali.", "Harga {topik} kemahalan atau kemurahan? Cara menentukannya tanpa tebak-tebakan:", "Jangan posting {topik} sebelum cek 4 hal ini.", "Bedanya penjual {topik} yang laris dan yang sepi cuma di satu hal ini."], "Konten Kreator": ["Jujur ya, bikin konten soal {topik} itu capeknya bukan di syutingnya. Di mikir idenya.", "3 detik pertama video {topik} kamu menentukan ditonton atau dilewati. Ini rumusnya:", "Berhenti mulai video {topik} dengan \"halo guys\". Ganti dengan ini:", "5 ide konten {topik} yang bisa dibuat hari ini juga, tanpa alat mahal.", "Kenapa konten {topik} yang niat banget malah sepi, yang asal-asalan malah ramai?", "Satu topik {topik}, jadi 7 konten. Ini cara membaginya:", "Dulu aku posting {topik} tiap hari dan tetap sepi. Ternyata masalahnya di sini.", "Hook yang bagus untuk konten {topik} itu bukan yang lebay. Ini contohnya:", "4 kesalahan kreator {topik} pemula yang bikin penonton kabur di tengah.", "Kalau views konten {topik} kamu stuck di angka yang sama, cek 3 hal ini.", "Cara bikin penonton nonton konten {topik} sampai habis (tanpa clickbait).", "Konten {topik} tanpa wajah tetap bisa ramai. Ini formatnya:"], "Worksheet & Parenting": ["Jujur ya, anak susah fokus di {topik} itu bukan karena malas. Seringnya materinya yang membosankan.", "15 menit {topik} sehari lebih efektif daripada 2 jam seminggu sekali. Ini alasannya:", "Anakmu lebih suka mewarnai atau berhitung? Mulai {topik} dari yang dia suka dulu.", "5 tanda anak siap mulai {topik} (dan tanda belum siap yang sering diabaikan).", "Berhenti memaksa anak menyelesaikan {topik} sampai habis. Lakukan ini:", "Kenapa {topik} yang bisa diwarnai bikin anak betah lebih lama?", "Dulu waktu belajar selalu jadi drama. Setelah pakai {topik} yang tepat, berubah.", "3 kesalahan orang tua saat mendampingi anak mengerjakan {topik}.", "Anak usia 4 tahun mulai {topik} dari mana? Urutannya begini:", "Maze bukan sekadar mainan. Ini manfaat {topik} untuk konsentrasi anak:", "Satu lembar {topik} sehari: kebiasaan kecil yang hasilnya besar.", "Kenapa anak cepat bosan dengan {topik} yang itu-itu saja?"], "UMKM & Warung": ["Jujur ya, {topik} yang laris belum tentu untung. Seringnya uangnya bocor di sini.", "3 kebocoran uang di {topik} yang jarang disadari pemiliknya.", "Kenapa uang {topik} selalu habis padahal jualan ramai? Cek ini dulu:", "Berhenti mencampur uang {topik} dengan uang belanja rumah. Ini cara memisahnya:", "Satu catatan sederhana yang mengubah cara aku mengelola {topik}:", "Harga jual di {topik} kamu sudah benar? Cara menghitung HPP tanpa ribet:", "5 kesalahan menentukan harga di {topik} yang bikin kerja bakti.", "Dulu aku kira {topik} untung karena omzet naik. Ternyata setelah dicatat, beda cerita.", "Stok {topik} sering habis di tengah hari? Ini cara mengatur persediaannya:", "Kenapa pelanggan {topik} pergi diam-diam dan nggak balik lagi?", "4 cara membuat pelanggan {topik} balik lagi tanpa perang harga.", "Satu jam seminggu untuk mencatat keuangan {topik}. Ini yang dicatat:"], "Template AI & Digital": ["Jujur ya, hasil {topik} yang jelek seringnya bukan salah AI-nya. Salah perintahnya.", "3 bagian wajib dalam {topik} supaya hasilnya nggak generik.", "Berhenti menulis {topik} seperti ini. Ganti dengan pola ini:", "Satu {topik} yang benar bisa menghemat 1 jam kerja. Ini contohnya:", "Kenapa hasil {topik} kamu terdengar seperti robot? Perbaiki 2 hal ini:", "5 {topik} untuk membuat konten seminggu dalam sekali duduk.", "Dulu aku menatap layar kosong 30 menit. Sekarang mulai dari {topik} ini.", "Cara memberi konteks ke AI lewat {topik} supaya jawabannya nyambung:", "4 kesalahan pemula memakai {topik} yang bikin hasilnya mengecewakan.", "Jangan minta AI menulis semuanya. Pakai {topik} untuk kerangkanya saja:", "Ini bedanya {topik} biasa dan {topik} yang menghasilkan jawaban siap pakai.", "Satu kata yang ditambahkan ke {topik} bisa mengubah kualitas hasilnya:"]};
+var CAPTIONS = {"Santai": ["Baru selesai bikin {produk} nih. {manfaat}. Harganya {harga} aja, langsung bisa dipakai hari ini. Yang mau, {link} ya.", "Jujur ya, {produk} ini kubuat karena aku sendiri butuh. {manfaat}. Kalau kamu juga butuh, harganya {harga}, {link}.", "Nggak usah ribet. {produk} tinggal pakai, {manfaat}. {harga} doang. Cek di {link}."], "Edukasi": ["Sistem yang rapi mengalahkan kerja keras tanpa arah. {produk} membantu di situ: {manfaat}. Harganya {harga}. Pelajari di {link}.", "3 hal yang perlu kamu tahu sebelum mulai: mulai dari yang kecil, konsisten, dan pakai alat yang tepat. Untuk yang ketiga, ada {produk} — {manfaat}. {harga}. {link}", "Banyak yang gagal bukan karena nggak bisa, tapi karena mulai dari nol terus. {produk} memotong proses itu: {manfaat}. Harga {harga}, detail di {link}."], "Storytelling": ["Dulu tiap hari rasanya mulai dari nol. Capek, tapi nggak maju-maju. Sampai akhirnya kubuat {produk}. Sekarang {manfaat}. Kalau kamu di fase yang sama, harganya {harga}. {link}", "Seminggu lalu aku hampir menyerah. Ternyata masalahnya bukan di niat, tapi di cara. {produk} lahir dari situ — {manfaat}. {harga}. {link}"], "Promo": ["PROMO: {produk} sekarang {harga}. {manfaat}. Langsung download, langsung pakai. Ambil di {link} sebelum harga naik.", "Kesempatan buat yang kemarin menunda: {produk} masih {harga}. {manfaat}. Klik {link} untuk ambil sekarang."], "Tanya-Jawab": ["Kamu tim mulai dari nol tiap hari, atau tim pakai template? Kalau tim kedua, {produk} cocok: {manfaat}. Harganya {harga}. {link}", "Bagian mana yang paling bikin kamu stuck? Kalau jawabannya \"mulainya\", {produk} bisa membantu — {manfaat}. {harga}. {link}"]};
+var IDEAS = {};
+
+/* ===== Utilitas ===== */
+function $(id){ return document.getElementById(id); }
+
+function rp(n){
+  var neg = n < 0;
+  var s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (neg ? '-Rp' : 'Rp') + s;
+}
+
+function parseHarga(str){
+  if(str === null || str === undefined) return null;
+  var s = String(str).toLowerCase().trim();
+  if(!s) return null;
+  var m = s.match(/[\d][\d.,]*/);
+  if(!m) return null;
+  var n = parseFloat(m[0].replace(/\./g, '').replace(',', '.'));
+  if(isNaN(n)) return null;
+  if(/jt|juta/.test(s)) n = n * 1000000;
+  else if(/rb|ribu/.test(s)) n = n * 1000;
+  return Math.round(n);
+}
+
+function formatHarga(str){
+  var n = parseHarga(str);
+  return n === null ? String(str).trim() : rp(n);
+}
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function acak(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function kapitalAwal(s){
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+function umpanBalik(btn, teks){
+  if(!btn) return;
+  var asli = btn.textContent;
+  btn.textContent = teks;
+  setTimeout(function(){ btn.textContent = asli; }, 1600);
+}
+
+function salinTeks(teks, btn){
+  function selesai(){ umpanBalik(btn, 'Tersalin ✓'); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = teks;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, teks.length);
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    selesai();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(teks).then(selesai).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* ===== Favorit (localStorage, fitur Pro) ===== */
+var FAV_KEY = 'angkaSatuToolsFavoritV1';
+
+function ambilFavorit(){
+  try {
+    var data = JSON.parse(localStorage.getItem(FAV_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch(e){ return []; }
+}
+
+function tulisFavorit(list){
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch(e) {}
+}
+
+function simpanFavorit(teks, jenis, btn){
+  var list = ambilFavorit();
+  list.unshift({ teks: teks, jenis: jenis, waktu: Date.now() });
+  if(list.length > 200) list = list.slice(0, 200);
+  tulisFavorit(list);
+  umpanBalik(btn, 'Tersimpan ✓');
+}
+
+/* ===== Kartu hasil ===== */
+function buatItemHasil(teks, jenis, tagLabel){
+  var wrap = document.createElement('div');
+  wrap.className = 'result-item';
+  if(tagLabel){
+    var tag = document.createElement('span');
+    tag.className = 'style-tag';
+    tag.textContent = tagLabel;
+    wrap.appendChild(tag);
+  }
+  var p = document.createElement('div');
+  p.className = 'result-text';
+  p.textContent = teks;
+  wrap.appendChild(p);
+  var actions = document.createElement('div');
+  actions.className = 'result-actions';
+  var btnSalin = document.createElement('button');
+  btnSalin.type = 'button';
+  btnSalin.className = 'btn-small';
+  btnSalin.textContent = '📋 Salin';
+  btnSalin.addEventListener('click', function(){ salinTeks(teks, btnSalin); });
+  actions.appendChild(btnSalin);
+  if(IS_PRO){
+    var btnSimpan = document.createElement('button');
+    btnSimpan.type = 'button';
+    btnSimpan.className = 'btn-small';
+    btnSimpan.textContent = '⭐ Simpan';
+    btnSimpan.addEventListener('click', function(){ simpanFavorit(teks, jenis, btnSimpan); });
+    actions.appendChild(btnSimpan);
+  }
+  wrap.appendChild(actions);
+  return wrap;
+}
+
+function tampilError(id, pesan){
+  var el = $(id);
+  if(!el) return;
+  if(pesan){ el.textContent = pesan; el.style.display = 'block'; }
+  else { el.textContent = ''; el.style.display = 'none'; }
+}
+
+/* ===== Navigasi tab ===== */
+var TABS = [
+  { id: 'hook',      label: 'Hook',       icon: '🪝' },
+  { id: 'caption',   label: 'Caption',    icon: '📝' },
+  { id: 'harga',     label: 'Harga',      icon: '🧮' },
+  { id: 'deskripsi', label: 'Deskripsi',  icon: '📄' },
+  { id: 'ide',       label: 'Ide 30 Hari', icon: '📅', pro: true,
+    lockTitle: 'Ide Konten 30 Hari — Fitur Pro',
+    lockDesc: '150 ide konten spesifik untuk 5 niche (Worksheet Anak, Template AI, Keuangan UMKM, Planner Konten, Produk Digital Umum). Satu ide per hari, tinggal eksekusi tanpa mikir mulai dari mana.' },
+  { id: 'invoice',   label: 'Invoice',    icon: '🧾', pro: true,
+    lockTitle: 'Generator Invoice — Fitur Pro',
+    lockDesc: 'Buat invoice rapi lengkap dengan item, ongkir, dan diskon — siap dicetak atau disimpan sebagai PDF untuk pembelimu.' },
+  { id: 'wa',        label: 'Link WA',    icon: '💬', pro: true,
+    lockTitle: 'Generator Link WhatsApp — Fitur Pro',
+    lockDesc: 'Ubah nomor 08xx menjadi link wa.me siap taruh di bio dan caption, lengkap dengan pesan pembuka otomatis.' },
+  { id: 'favorit',   label: 'Favorit',    icon: '⭐', pro: true,
+    lockTitle: 'Favorit — Fitur Pro',
+    lockDesc: 'Simpan hook, caption, deskripsi, dan ide terbaikmu di perangkat ini supaya gampang dipakai lagi. Versi Pro juga membuka bank template penuh: 300 hook dan 40 caption.' }
+];
+
+function bangunNav(){
+  var nav = $('bottomNav');
+  TABS.forEach(function(tab){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.tab = tab.id;
+    var ico = document.createElement('span');
+    ico.className = 'ico';
+    ico.textContent = tab.icon;
+    var lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = tab.label;
+    btn.appendChild(ico);
+    btn.appendChild(lbl);
+    if(tab.pro && !IS_PRO){
+      var dot = document.createElement('span');
+      dot.className = 'pro-dot';
+      dot.textContent = '🔒';
+      btn.appendChild(dot);
+    }
+    btn.addEventListener('click', function(){ pindahTab(tab.id); });
+    nav.appendChild(btn);
+  });
+}
+
+function pindahTab(id){
+  var tab = null;
+  TABS.forEach(function(t){ if(t.id === id) tab = t; });
+  if(!tab) return;
+  document.querySelectorAll('section.panel').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('nav.bottom button').forEach(function(b){
+    b.classList.toggle('active', b.dataset.tab === id);
+  });
+  if(tab.pro && !IS_PRO){
+    $('lockTitle').textContent = tab.lockTitle;
+    $('lockDesc').textContent = tab.lockDesc;
+    $('sec-lock').classList.add('active');
+  } else {
+    var sec = $('sec-' + id);
+    if(sec) sec.classList.add('active');
+    if(id === 'favorit') renderFavorit();
+  }
+  window.scrollTo(0, 0);
+}
+
+/* ===== Fitur: Generator Hook ===== */
+function initHook(){
+  var sel = $('hookKategori');
+  Object.keys(HOOKS).forEach(function(kategori){
+    var opt = document.createElement('option');
+    opt.value = kategori;
+    opt.textContent = kategori;
+    sel.appendChild(opt);
+  });
+  function buat(){
+    var topik = $('hookTopik').value.trim() || 'produk';
+    var bank = HOOKS[sel.value] || [];
+    var pilihan = acak(bank).slice(0, 10);
+    var wadah = $('hookResults');
+    wadah.innerHTML = '';
+    pilihan.forEach(function(template){
+      var teks = kapitalAwal(template.split('{topik}').join(topik));
+      wadah.appendChild(buatItemHasil(teks, 'Hook', null));
+    });
+    $('btnHookAcak').style.display = '';
+  }
+  $('btnHookBuat').addEventListener('click', buat);
+  $('btnHookAcak').addEventListener('click', buat);
+}
+
+/* ===== Fitur: Generator Caption ===== */
+function initCaption(){
+  $('btnCaptionBuat').addEventListener('click', function(){
+    var produk = $('capProduk').value.trim();
+    var hargaRaw = $('capHarga').value.trim();
+    var manfaat = $('capManfaat').value.trim();
+    var link = $('capLink').value.trim() || 'link di bio';
+    if(!produk || !hargaRaw || !manfaat){
+      tampilError('capError', 'Isi nama produk, harga, dan manfaat utama dulu ya. Link toko boleh dikosongkan.');
+      return;
+    }
+    tampilError('capError', '');
+    var harga = formatHarga(hargaRaw);
+    var wadah = $('captionResults');
+    wadah.innerHTML = '';
+    Object.keys(CAPTIONS).forEach(function(gaya){
+      var bank = CAPTIONS[gaya];
+      var template = bank[Math.floor(Math.random() * bank.length)];
+      var teks = template
+        .split('{produk}').join(produk)
+        .split('{harga}').join(harga)
+        .split('{manfaat}').join(manfaat)
+        .split('{link}').join(link);
+      wadah.appendChild(buatItemHasil(teks, 'Caption', gaya));
+    });
+  });
+}
+
+/* ===== Fitur: Kalkulator Harga ===== */
+function initHarga(){
+  $('btnHargaHitung').addEventListener('click', function(){
+    var modal = parseFloat($('hargaModal').value);
+    var margin = parseFloat($('hargaMargin').value);
+    var fee = parseFloat($('hargaFee').value);
+    if(isNaN(modal) || modal <= 0){
+      tampilError('hargaError', 'Isi modal/biaya per produk dulu ya. Untuk produk digital, isi perkiraan biaya per penjualan, misalnya 2000.');
+      return;
+    }
+    if(isNaN(margin) || margin < 0) margin = 0;
+    if(isNaN(fee) || fee < 0) fee = 0;
+    if(margin + fee >= 100){
+      tampilError('hargaError', 'Margin + fee harus di bawah 100%. Kecilkan salah satunya ya.');
+      return;
+    }
+    tampilError('hargaError', '');
+    var hargaPersis = modal / (1 - (margin + fee) / 100);
+    var hargaSaran = Math.ceil(hargaPersis / 500) * 500;
+    var feeRp = hargaSaran * fee / 100;
+    var untung = hargaSaran - modal - feeRp;
+    var marginAktual = hargaSaran > 0 ? (untung / hargaSaran * 100) : 0;
+
+    var html = '<div class="card">';
+    html += '<div class="hint" style="margin:0;">Harga jual yang disarankan</div>';
+    html += '<div class="price-big">' + rp(hargaSaran) + '</div>';
+    html += '<div class="kv"><span class="k">Modal per produk</span><span class="v">' + rp(modal) + '</span></div>';
+    html += '<div class="kv"><span class="k">Fee platform (' + fee + '%)</span><span class="v">' + rp(feeRp) + '</span></div>';
+    html += '<div class="kv"><span class="k">Untung bersih per penjualan</span><span class="v green">' + rp(untung) + '</span></div>';
+    html += '<div class="kv"><span class="k">Margin aktual</span><span class="v">' + marginAktual.toFixed(1).replace('.', ',') + '%</span></div>';
+    html += '</div>';
+
+    html += '<div class="card"><label>Simulasi penjualan</label>';
+    html += '<table class="sim"><thead><tr><th>Penjualan</th><th>Omzet</th><th>Untung bersih</th></tr></thead><tbody>';
+    [10, 50, 100].forEach(function(jumlah){
+      html += '<tr><td>' + jumlah + 'x</td><td>' + rp(hargaSaran * jumlah) + '</td><td class="green">' + rp(untung * jumlah) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    html += '<div class="hint">Harga disarankan dibulatkan ke atas ke kelipatan Rp500 terdekat. Simulasi belum termasuk biaya penarikan dana.</div>';
+    html += '</div>';
+
+    $('hargaResults').innerHTML = html;
+  });
+}
+
+/* ===== Fitur: Generator Deskripsi Produk ===== */
+function initDeskripsi(){
+  $('btnDeskripsiBuat').addEventListener('click', function(){
+    var nama = $('deskNama').value.trim();
+    var masalah = $('deskMasalah').value.trim();
+    var isiBaris = $('deskIsi').value.split('\n')
+      .map(function(s){ return s.trim(); })
+      .filter(function(s){ return s.length > 0; });
+    var hargaRaw = $('deskHarga').value.trim();
+    var coretRaw = $('deskCoret').value.trim();
+    if(!nama || !masalah || isiBaris.length === 0 || !hargaRaw){
+      tampilError('deskError', 'Isi nama produk, masalah pembeli, isi produk, dan harga dulu ya. Harga coret boleh dikosongkan.');
+      return;
+    }
+    tampilError('deskError', '');
+    var harga = parseHarga(hargaRaw);
+    var coret = parseHarga(coretRaw);
+    var barisHarga = 'Harga: ' + formatHarga(hargaRaw);
+    if(coret !== null && harga !== null && coret > harga){
+      var hemat = Math.round((1 - harga / coret) * 100);
+      barisHarga += ' (normal ' + rp(coret) + ', hemat ' + hemat + '%)';
+    }
+    var teks = nama + '\n\n'
+      + masalah + '\n\n'
+      + 'Solusinya: ' + nama + ' — dibuat supaya kamu nggak perlu mulai dari nol.\n\n'
+      + 'Yang kamu dapatkan:\n'
+      + isiBaris.map(function(s){ return '✓ ' + s; }).join('\n') + '\n\n'
+      + barisHarga + '\n'
+      + 'Sekali bayar, langsung download, bisa dipakai hari ini juga.\n\n'
+      + 'Klik tombol Beli Sekarang — file langsung bisa diunduh setelah pembayaran selesai.';
+    var wadah = $('deskripsiResults');
+    wadah.innerHTML = '';
+    wadah.appendChild(buatItemHasil(teks, 'Deskripsi', null));
+  });
+}
+
+/* ===== Fitur Pro: Ide Konten 30 Hari ===== */
+function initIde(){
+  var sel = $('ideNiche');
+  Object.keys(IDEAS).forEach(function(niche){
+    var opt = document.createElement('option');
+    opt.value = niche;
+    opt.textContent = niche;
+    sel.appendChild(opt);
+  });
+  var ideTerakhir = [];
+  $('btnIdeTampil').addEventListener('click', function(){
+    var daftar = IDEAS[sel.value] || [];
+    ideTerakhir = daftar;
+    var wadah = $('ideResults');
+    wadah.innerHTML = '';
+    daftar.forEach(function(ide, i){
+      wadah.appendChild(buatItemHasil(ide, 'Ide Konten', 'Hari ' + (i + 1)));
+    });
+    $('btnIdeSalinSemua').style.display = daftar.length ? '' : 'none';
+  });
+  $('btnIdeSalinSemua').addEventListener('click', function(){
+    if(!ideTerakhir.length) return;
+    var teks = ideTerakhir.map(function(ide, i){
+      return 'Hari ' + (i + 1) + ': ' + ide;
+    }).join('\n');
+    salinTeks(teks, $('btnIdeSalinSemua'));
+  });
+}
+
+/* ===== Fitur Pro: Invoice ===== */
+var NAMA_BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli',
+  'Agustus','September','Oktober','November','Desember'];
+var nomorInvoice = '';
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function buatNomorInvoice(){
+  var d = new Date();
+  return 'INV-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate())
+    + '-' + Math.floor(1000 + Math.random() * 9000);
+}
+
+function tanggalIndonesia(){
+  var d = new Date();
+  return d.getDate() + ' ' + NAMA_BULAN[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function tambahBarisItem(){
+  var row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = '<input type="text" class="it-nama" placeholder="Nama item">'
+    + '<input type="number" class="it-qty" inputmode="numeric" min="1" placeholder="Qty">'
+    + '<input type="number" class="it-harga" inputmode="numeric" min="0" placeholder="Harga">'
+    + '<button type="button" class="btn-del" title="Hapus item">✕</button>';
+  row.querySelector('.it-qty').value = 1;
+  row.querySelector('.btn-del').addEventListener('click', function(){
+    row.remove();
+    renderInvoice();
+  });
+  $('invItems').appendChild(row);
+}
+
+function renderInvoice(){
+  var toko = $('invToko').value.trim() || 'Nama Toko';
+  var pembeli = $('invPembeli').value.trim() || '-';
+  var ongkir = parseFloat($('invOngkir').value) || 0;
+  var diskon = parseFloat($('invDiskon').value) || 0;
+  var rows = document.querySelectorAll('#invItems .item-row');
+  var subtotal = 0;
+  var barisHtml = '';
+  rows.forEach(function(row){
+    var nama = row.querySelector('.it-nama').value.trim() || 'Item';
+    var qty = parseFloat(row.querySelector('.it-qty').value) || 0;
+    var harga = parseFloat(row.querySelector('.it-harga').value) || 0;
+    var jumlah = qty * harga;
+    subtotal += jumlah;
+    barisHtml += '<tr><td>' + esc(nama) + '</td>'
+      + '<td class="num">' + qty + '</td>'
+      + '<td class="num">' + rp(harga) + '</td>'
+      + '<td class="num">' + rp(jumlah) + '</td></tr>';
+  });
+  if(!barisHtml){
+    barisHtml = '<tr><td colspan="4" style="color:#5a6285;">Belum ada item.</td></tr>';
+  }
+  var total = subtotal + ongkir - diskon;
+  var html = '<div class="inv-head">'
+    + '<div><div class="inv-store">' + esc(toko) + '</div></div>'
+    + '<div><div class="inv-title">INVOICE</div>'
+    + '<div class="inv-meta">' + nomorInvoice + '<br>' + tanggalIndonesia() + '</div></div>'
+    + '</div>'
+    + '<div class="inv-buyer">Ditagihkan kepada:<br><b>' + esc(pembeli) + '</b></div>'
+    + '<table><thead><tr><th>Item</th><th class="num">Qty</th>'
+    + '<th class="num">Harga</th><th class="num">Jumlah</th></tr></thead>'
+    + '<tbody>' + barisHtml + '</tbody></table>'
+    + '<div class="inv-totals">'
+    + '<div class="trow"><span>Subtotal</span><span>' + rp(subtotal) + '</span></div>';
+  if(ongkir > 0) html += '<div class="trow"><span>Ongkir</span><span>' + rp(ongkir) + '</span></div>';
+  if(diskon > 0) html += '<div class="trow"><span>Diskon</span><span>-' + rp(diskon) + '</span></div>';
+  html += '<div class="trow grand"><span>Total</span><span>' + rp(total) + '</span></div>'
+    + '</div>'
+    + '<div class="inv-foot">Terima kasih sudah berbelanja di ' + esc(toko) + '.</div>';
+  $('invoicePreview').innerHTML = html;
+}
+
+function initInvoice(){
+  nomorInvoice = buatNomorInvoice();
+  tambahBarisItem();
+  $('btnInvTambah').addEventListener('click', function(){
+    tambahBarisItem();
+    renderInvoice();
+  });
+  $('sec-invoice').addEventListener('input', renderInvoice);
+  $('btnInvCetak').addEventListener('click', function(){ window.print(); });
+  renderInvoice();
+}
+
+/* ===== Fitur Pro: Link WhatsApp ===== */
+function normalisasiWa(nomor){
+  var d = String(nomor || '').replace(/\D/g, '');
+  if(d.indexOf('62') === 0) return d;
+  if(d.indexOf('0') === 0) return '62' + d.slice(1);
+  if(d.indexOf('8') === 0) return '62' + d;
+  return d;
+}
+
+function linkWa(){
+  var d = normalisasiWa($('waNomor').value);
+  if(d.length < 10) return '';
+  var pesan = $('waPesan').value.trim();
+  return 'https://wa.me/' + d + (pesan ? '?text=' + encodeURIComponent(pesan) : '');
+}
+
+function initWa(){
+  function perbarui(){
+    var link = linkWa();
+    $('waOutput').textContent = link || 'Isi nomor WhatsApp dulu ya (minimal 10 digit).';
+    $('btnWaBuka').href = link || '#';
+  }
+  $('waNomor').addEventListener('input', perbarui);
+  $('waPesan').addEventListener('input', perbarui);
+  $('btnWaSalin').addEventListener('click', function(){
+    var link = linkWa();
+    if(link) salinTeks(link, $('btnWaSalin'));
+    else umpanBalik($('btnWaSalin'), 'Isi nomor dulu');
+  });
+  perbarui();
+}
+
+/* ===== Fitur Pro: Favorit ===== */
+function renderFavorit(){
+  var wadah = $('favoritList');
+  if(!wadah) return;
+  var list = ambilFavorit();
+  wadah.innerHTML = '';
+  $('btnFavHapusSemua').style.display = list.length ? '' : 'none';
+  if(!list.length){
+    var kosong = document.createElement('div');
+    kosong.className = 'empty';
+    kosong.textContent = 'Belum ada favorit tersimpan. Tekan tombol ⭐ Simpan pada hook, caption, deskripsi, atau ide yang kamu suka.';
+    wadah.appendChild(kosong);
+    return;
+  }
+  list.forEach(function(item, idx){
+    var wrap = document.createElement('div');
+    wrap.className = 'result-item';
+    var meta = document.createElement('div');
+    meta.className = 'fav-meta';
+    var tag = document.createElement('span');
+    tag.className = 'style-tag';
+    tag.style.marginBottom = '0';
+    tag.textContent = item.jenis || 'Favorit';
+    var tgl = document.createElement('span');
+    tgl.className = 'fav-date';
+    tgl.textContent = new Date(item.waktu).toLocaleDateString('id-ID',
+      { day: 'numeric', month: 'long', year: 'numeric' });
+    meta.appendChild(tag);
+    meta.appendChild(tgl);
+    wrap.appendChild(meta);
+    var p = document.createElement('div');
+    p.className = 'result-text';
+    p.textContent = item.teks;
+    wrap.appendChild(p);
+    var actions = document.createElement('div');
+    actions.className = 'result-actions';
+    var btnSalin = document.createElement('button');
+    btnSalin.type = 'button';
+    btnSalin.className = 'btn-small';
+    btnSalin.textContent = '📋 Salin';
+    btnSalin.addEventListener('click', function(){ salinTeks(item.teks, btnSalin); });
+    var btnHapus = document.createElement('button');
+    btnHapus.type = 'button';
+    btnHapus.className = 'btn-small danger';
+    btnHapus.textContent = '🗑 Hapus';
+    btnHapus.addEventListener('click', function(){
+      var sekarang = ambilFavorit();
+      sekarang.splice(idx, 1);
+      tulisFavorit(sekarang);
+      renderFavorit();
+    });
+    actions.appendChild(btnSalin);
+    actions.appendChild(btnHapus);
+    wrap.appendChild(actions);
+    wadah.appendChild(wrap);
+  });
+}
+
+function initFavorit(){
+  $('btnFavHapusSemua').addEventListener('click', function(){
+    if(confirm('Hapus semua favorit tersimpan?')){
+      tulisFavorit([]);
+      renderFavorit();
+    }
+  });
+}
+
+/* ===== Inisialisasi ===== */
+bangunNav();
+initHook();
+initCaption();
+initHarga();
+initDeskripsi();
+if(IS_PRO){
+  initIde();
+  initInvoice();
+  initWa();
+  initFavorit();
+}
+pindahTab('hook');
+</script>
+
+</body>
+</html>
