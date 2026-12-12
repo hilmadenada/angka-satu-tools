@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Marketplace Anti Boncos — Angka Satu</title>
+<meta name="description" content="Kalkulator laba seller marketplace Indonesia: hitung potongan Shopee & TikTok Shop, PPh 22, harga minimum, dan diskon aman. Edisi Desember 2026.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1226;--card:#131c38;--card2:#0f1730;--gold:#e8c15a;--gold2:#c9a13b;--txt:#f2ead2;--mut:#a7b0cc;--line:#26325c;--ok:#2fbf71;--bad:#ff5a5a;--inp:#0a1020}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:14px 12px 90px;max-width:760px;margin:0 auto}
+header{text-align:center;padding:10px 0 14px}
+.logo{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:15px}
+h1{font-size:24px;line-height:1.25;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:13px;line-height:1.5}
+.preset-note{background:#1a2347;border:1px solid var(--gold2);border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.55;color:#f5e3ae;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin:12px 0}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:12px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px}
+input,select{width:100%;background:var(--inp);border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:11px 12px;font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--gold2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.fee-row{display:grid;grid-template-columns:auto 1fr 108px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.fee-row:last-child{border-bottom:none}
+.fee-row .nm{font-size:13.5px;line-height:1.4}
+.fee-row .nm small{display:block;color:var(--mut);font-size:11.5px;line-height:1.45;margin-top:2px}
+.fee-row input[type=number]{padding:9px 10px;font-size:15px;text-align:right}
+.fee-row input[type=checkbox]{width:21px;height:21px;accent-color:var(--gold2)}
+.fee-sub{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center;padding:2px 0 9px 31px;border-bottom:1px dashed var(--line)}
+.fee-sub .nm{font-size:12.5px;color:var(--mut)}
+.fee-sub input{padding:9px 10px;font-size:15px;text-align:right}
+button{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1405;border:none;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+button.ghost{background:transparent;border:1px solid var(--gold2);color:var(--gold)}
+button.small{width:auto;padding:8px 12px;font-size:13px;margin-top:0}
+.status{border-radius:12px;padding:14px;text-align:center;margin:12px 0;font-weight:800;font-size:19px;letter-spacing:.5px}
+.status.ok{background:rgba(47,191,113,.14);border:1.5px solid var(--ok);color:#7fe6ae}
+.status.bad{background:rgba(255,90,90,.13);border:1.5px solid var(--bad);color:#ff9c9c}
+.status small{display:block;font-size:13px;font-weight:600;margin-top:4px;letter-spacing:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:800;color:var(--gold);border-top:2px solid var(--gold2)}
+tr.profit td{font-weight:800;font-size:15px}
+.pos{color:#7fe6ae}.neg{color:#ff9c9c}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kpi .box{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.kpi .lb{font-size:11.5px;color:var(--mut);line-height:1.4}
+.kpi .vl{font-size:17px;font-weight:800;margin-top:3px;line-height:1.3}
+.kpi .vl small{font-size:12px;color:var(--mut);font-weight:600}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#0d1530;border-top:1px solid var(--line);display:flex;overflow-x:auto;z-index:20}
+.tabs button{flex:1 0 auto;background:none;color:var(--mut);border:none;border-radius:0;padding:13px 10px;font-size:12.5px;font-weight:700;margin:0;white-space:nowrap}
+.tabs button.active{color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.panel{display:none}.panel.active{display:block}
+.lock{text-align:center;padding:26px 16px}
+.lock .ic{font-size:38px}
+.lock h3{color:var(--gold);margin:10px 0 8px;font-size:17px}
+.lock p{color:var(--mut);font-size:13.5px;line-height:1.65}
+.lock ul{text-align:left;color:var(--txt);font-size:13.5px;line-height:1.9;margin:12px auto;max-width:420px;padding-left:20px}
+.note{font-size:11.5px;color:var(--mut);line-height:1.6;margin-top:10px}
+.prod-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.prod-item .info{font-size:13.5px;line-height:1.5}
+.prod-item .info small{color:var(--mut);display:block}
+.prod-item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bar{height:14px;background:var(--inp);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0%}
+.best{background:rgba(232,193,90,.13)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 6px;line-height:1.7}
+footer a{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--gold);color:#1a1405;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;white-space:nowrap}
+.toast.show{opacity:1}
+@media(min-width:640px){h1{font-size:29px}.kpi{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">A1 &nbsp;ANGKA SATU</div>
+ <h1>Margin Marketplace<br>Anti Boncos</h1>
+ <div class="sub">Kalkulator laba seller marketplace — edisi Desember 2026.<br>Hitung potongan sebelum pasang harga, jangan sampai ramai tapi rugi.</div>
+</header>
+<div class="preset-note">⚠️ <b>Preset per 1 Des 2026</b> — tarif bisa berubah dan berbeda per kategori/program toko. Semua angka di bawah bisa diedit; cek Seller Centre untuk tarif tokomu. Preset ini bukan tarif resmi.</div>
+
+<section class="panel active" id="panel-hitung">
+ <div class="card">
+  <h2>Data Produk &amp; Pesanan</h2>
+  <label>Nama produk</label>
+  <input id="inName" type="text" placeholder="cth: Kaos Polos Premium" autocomplete="off">
+  <div class="grid2">
+   <div><label>Platform</label><select id="inPlatform"><option value="shopee">Shopee</option><option value="tiktok">TikTok Shop</option></select></div>
+   <div><label>Qty per pesanan (pcs)</label><input id="inQty" type="number" value="1" min="1" step="1" inputmode="numeric"></div>
+   <div><label>Harga jual / pcs (Rp)</label><input id="inPrice" type="number" value="100000" min="0" step="500" inputmode="numeric"></div>
+   <div><label>Diskon dari harga coret (%)</label><input id="inDiscount" type="number" value="0" min="0" max="99" step="1" inputmode="decimal"></div>
+   <div><label>HPP / modal per pcs (Rp)</label><input id="inHpp" type="number" value="50000" min="0" step="500" inputmode="numeric"></div>
+   <div><label>Ongkir ditanggung seller (Rp/pesanan)</label><input id="inShip" type="number" value="0" min="0" step="500" inputmode="numeric"></div>
+   <div><label>Biaya iklan per pesanan (Rp)</label><input id="inAd" type="number" value="0" min="0" step="500" inputmode="numeric"></div>
+   <div><label>Target margin bersih (%)</label><input id="inTarget" type="number" value="20" min="0" max="90" step="1" inputmode="decimal"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Komponen Potongan (semua bisa diedit)</h2>
+  <div class="fee-row"><input type="checkbox" id="on_admin" checked><div class="nm">Biaya admin / komisi platform (%)<small>Shopee kategori fashion & FMCG ±10%. Sesuaikan kategori tokomu.</small></div><input type="number" id="v_admin" value="10" step="0.1" min="0" inputmode="decimal"></div><div class="fee-row"><input type="checkbox" id="on_gox" checked><div class="nm">Gratis Ongkir XTRA (%)<small>Program gratis ongkir; ada cap per pesanan di bawah.</small></div><input type="number" id="v_gox" value="4" step="0.1" min="0" inputmode="decimal"></div><div class="fee-row"><input type="checkbox" id="on_hemat" checked><div class="nm">Hemat Biaya Kirim (Rp/pesanan)<small>Naik Rp350 → Rp520 per pesanan sejak 1 Des 2026 (Shopee).</small></div><input type="number" id="v_hemat" value="520" step="1" min="0" inputmode="decimal"></div><div class="fee-row"><input type="checkbox" id="on_layanan" checked><div class="nm">Biaya layanan (Rp/pesanan)<small>Biaya layanan/pemrosesan per pesanan.</small></div><input type="number" id="v_layanan" value="1250" step="1" min="0" inputmode="decimal"></div><div class="fee-row"><input type="checkbox" id="on_pph" checked><div class="nm">PPh 22 marketplace (%)<small>0,5% sejak 1 Okt 2026. Orang pribadi omzet ≤Rp500jt/tahun bebas HANYA bila menyampaikan surat pernyataan — matikan toggle ini bila sudah menyampaikan.</small></div><input type="number" id="v_pph" value="0.5" step="0.1" min="0" inputmode="decimal"></div>
+  <div class="fee-sub"><div class="nm">Cap Gratis Ongkir XTRA (Rp/pesanan) — antar-sumber berbeda (Rp40rb/Rp60rb), sesuaikan tokomu</div>
+  <input type="number" id="v_goxcap" value="40000" step="1000" min="0" inputmode="numeric"></div>
+  
+  <p class="note">Persentase dihitung dari harga setelah diskon × qty. Basis hitung tiap platform bisa berbeda (mis. sebelum/sesudah voucher) — hasil ini estimasi untuk keputusan harga, bukan laporan resmi platform.</p>
+ </div>
+ <div id="resultBox"></div>
+ <button id="btnCopy" type="button">Salin Ringkasan (siap tempel WA/Threads)</button>
+ 
+</section>
+
+<section class="panel" id="panel-banding"><div class="card lock"><div class="ic">🔒</div><h3>Banding 4 Channel — Fitur Pro</h3><p>Fitur ini ada di <b>Margin Marketplace PRO</b> (Rp49.000, sekali bayar, lifetime):</p><ul><li>Shopee vs TikTok vs Tokopedia vs WA/manual dalam satu tabel</li><li>Lihat channel mana paling untung untuk produk yang sama</li></ul><a href="https://lynk.id/angkasatoe"><button type="button">Upgrade ke Pro — lynk.id/angkasatoe</button></a></div></section><section class="panel" id="panel-produk"><div class="card lock"><div class="ic">🔒</div><h3>Produk Saya — Fitur Pro</h3><p>Fitur ini ada di <b>Margin Marketplace PRO</b> (Rp49.000, sekali bayar, lifetime):</p><ul><li>Simpan banyak produk, edit, duplikat, hapus</li><li>Ekspor CSV + backup/restore JSON</li></ul><a href="https://lynk.id/angkasatoe"><button type="button">Upgrade ke Pro — lynk.id/angkasatoe</button></a></div></section><section class="panel" id="panel-simulasi"><div class="card lock"><div class="ic">🔒</div><h3>Simulasi Flash Sale & Bundling — Fitur Pro</h3><p>Fitur ini ada di <b>Margin Marketplace PRO</b> (Rp49.000, sekali bayar, lifetime):</p><ul><li>Harga flash sale → laba langsung terlihat</li><li>Bundling qty 2/3/5: untung naik berapa</li></ul><a href="https://lynk.id/angkasatoe"><button type="button">Upgrade ke Pro — lynk.id/angkasatoe</button></a></div></section><section class="panel" id="panel-omzet"><div class="card lock"><div class="ic">🔒</div><h3>Pelacak Omzet & PPh 22 — Fitur Pro</h3><p>Fitur ini ada di <b>Margin Marketplace PRO</b> (Rp49.000, sekali bayar, lifetime):</p><ul><li>Pantau sisa kuota bebas PPh 22 menuju Rp500jt</li><li>Pengingat surat pernyataan</li></ul><a href="https://lynk.id/angkasatoe"><button type="button">Upgrade ke Pro — lynk.id/angkasatoe</button></a></div></section>
+<footer>Versi Gratis — fitur lengkap di versi Pro: <a href="https://lynk.id/angkasatoe">lynk.id/angkasatoe</a><br>Margin Marketplace Anti Boncos • dibuat oleh Angka Satu untuk seller Indonesia</footer>
+<nav class="tabs" id="tabBar">
+ <button data-tab="hitung" class="active" type="button">🧮 Hitung</button>
+ <button data-tab="banding" type="button">⚖️ Banding 🔒</button>
+ <button data-tab="produk" type="button">📦 Produk 🔒</button>
+ <button data-tab="simulasi" type="button">⚡ Simulasi 🔒</button>
+ <button data-tab="omzet" type="button">🧾 Omzet PPh 🔒</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+
+'use strict';
+var PRESETS = {
+  shopee: {admin:10, gox:4, goxcap:40000, hemat:520, layanan:1250, pph:0.5},
+  tiktok: {admin:8, gox:0, goxcap:40000, hemat:0, layanan:1250, pph:0.5}
+};
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function fmtRp(n){
+  var neg = n < 0; var s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (neg ? '-Rp' : 'Rp') + s;
+}
+function fmtPct(n){ return (Math.round(n * 100) / 100).toString().replace('.', ',') + '%'; }
+
+/* Hitungan inti satu pesanan. inp.fees: komponen inti; inp.extras: [{label,pct,on}] persen tambahan;
+   inp.fixedExtras: [{label,amount,on}] rupiah per pesanan; inp.packingPerPcs: rupiah per pcs. */
+function calcOrder(inp){
+  var qty = Math.max(1, Math.round(num(inp.qty)) || 1);
+  var listPrice = Math.max(0, num(inp.price));
+  var disc = Math.min(99, Math.max(0, num(inp.discount)));
+  var priceAfter = listPrice * (1 - disc / 100);
+  var revenue = priceAfter * qty;
+  var f = inp.fees || {};
+  var rows = [];
+  function pctRow(label, pct, on, cap){
+    if (!on) return 0;
+    var amt = revenue * num(pct) / 100;
+    if (cap !== undefined && cap !== null && num(cap) > 0) amt = Math.min(amt, num(cap));
+    rows.push({label: label, amount: amt, pct: revenue > 0 ? amt / revenue * 100 : 0});
+    return amt;
+  }
+  function fixRow(label, amount, on){
+    if (!on) return 0;
+    var amt = Math.max(0, num(amount));
+    rows.push({label: label, amount: amt, pct: revenue > 0 ? amt / revenue * 100 : 0});
+    return amt;
+  }
+  var feesTotal = 0;
+  feesTotal += pctRow('Biaya admin / komisi platform', f.admin, f.adminOn);
+  feesTotal += pctRow('Gratis Ongkir XTRA', f.gox, f.goxOn, f.goxcap);
+  (inp.extras || []).forEach(function(e){ feesTotal += pctRow(e.label, e.pct, e.on); });
+  feesTotal += fixRow('Hemat Biaya Kirim', f.hemat, f.hematOn);
+  feesTotal += fixRow('Biaya layanan', f.layanan, f.layananOn);
+  (inp.fixedExtras || []).forEach(function(e){ feesTotal += fixRow(e.label, e.amount, e.on); });
+  feesTotal += pctRow('PPh 22 marketplace', f.pph, f.pphOn);
+  var packing = Math.max(0, num(inp.packingPerPcs)) * qty;
+  var cogs = Math.max(0, num(inp.hpp)) * qty;
+  var ship = Math.max(0, num(inp.shipSeller));
+  var ad = Math.max(0, num(inp.adCost));
+  var netIncome = revenue - feesTotal;
+  var profit = netIncome - cogs - ship - packing - ad;
+  var profitBeforeAd = profit + ad;
+  return {
+    qty: qty, listPrice: listPrice, discount: disc, priceAfter: priceAfter,
+    revenue: revenue, rows: rows, feesTotal: feesTotal,
+    feesPct: revenue > 0 ? feesTotal / revenue * 100 : 0,
+    netIncome: netIncome, cogs: cogs, ship: ship, packing: packing, ad: ad,
+    profit: profit, profitPerPcs: profit / qty,
+    margin: revenue > 0 ? profit / revenue * 100 : 0,
+    bepRoas: profitBeforeAd > 0 ? revenue / profitBeforeAd : null
+  };
+}
+function cloneInp(inp){ return JSON.parse(JSON.stringify(inp)); }
+/* Harga jual (harga coret/list) minimum agar margin bersih mencapai target %. */
+function minListPrice(inp, targetMargin){
+  var lo = 0, hi = Math.max(1000, num(inp.price) * 4 + 1000000);
+  function marginAt(p){ var c = cloneInp(inp); c.price = p; return calcOrder(c).margin; }
+  if (marginAt(hi) < targetMargin) return null;
+  for (var i = 0; i < 60; i++){ var mid = (lo + hi) / 2; if (marginAt(mid) >= targetMargin) hi = mid; else lo = mid; }
+  return Math.ceil(hi / 100) * 100;
+}
+/* Diskon maksimum (%) dari harga saat ini yang masih tidak rugi. */
+function maxSafeDiscount(inp){
+  function profitAt(d){ var c = cloneInp(inp); c.discount = d; return calcOrder(c).profit; }
+  if (profitAt(0) < 0) return null;
+  if (profitAt(99) >= 0) return 99;
+  var lo = 0, hi = 99;
+  for (var i = 0; i < 60; i++){ var mid = (lo + hi) / 2; if (profitAt(mid) >= 0) lo = mid; else hi = mid; }
+  return Math.floor(lo * 10) / 10;
+}
+var MM = {calcOrder: calcOrder, minListPrice: minListPrice, maxSafeDiscount: maxSafeDiscount, fmtRp: fmtRp, PRESETS: PRESETS};
+if (typeof window !== 'undefined') window.MM = MM;
+if (typeof module !== 'undefined' && module.exports) module.exports = MM;
+
+function el(id){ return document.getElementById(id); }
+function val(id){ var e = el(id); return e ? num(e.value) : 0; }
+function on(id){ var e = el(id); return e ? !!e.checked : false; }
+function toast(msg){
+  var t = el('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function copyText(text){
+  function done(){ toast('Ringkasan tersalin ✓'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ toast('Gagal menyalin — salin manual ya'); }
+    document.body.removeChild(ta);
+  }
+}
+function readInput(){
+  return {
+    name: el('inName') ? el('inName').value.trim() : '',
+    platform: el('inPlatform') ? el('inPlatform').value : 'shopee',
+    price: val('inPrice'), discount: val('inDiscount'), hpp: val('inHpp'),
+    qty: val('inQty'), shipSeller: val('inShip'), adCost: val('inAd'),
+    fees: {
+      admin: val('v_admin'), adminOn: on('on_admin'),
+      gox: val('v_gox'), goxOn: on('on_gox'), goxcap: val('v_goxcap'),
+      hemat: val('v_hemat'), hematOn: on('on_hemat'),
+      layanan: val('v_layanan'), layananOn: on('on_layanan'),
+      pph: val('v_pph'), pphOn: on('on_pph')
+    },
+    extras: (typeof readExtras === 'function') ? readExtras() : [],
+    fixedExtras: (typeof readFixedExtras === 'function') ? readFixedExtras() : [],
+    packingPerPcs: (typeof readPacking === 'function') ? readPacking() : 0
+  };
+}
+var lastResult = null, lastInput = null;
+function render(){
+  var inp = readInput();
+  var r = calcOrder(inp);
+  lastResult = r; lastInput = inp;
+  var target = val('inTarget');
+  var minPrice = minListPrice(inp, target);
+  var maxDisc = maxSafeDiscount(inp);
+  var untung = r.profit >= 0;
+  var html = '';
+  html += '<div class="status ' + (untung ? 'ok' : 'bad') + '">' + (untung ? '✅ UNTUNG' : '🚨 RUGI / BONCOS')
+    + '<small>Laba bersih ' + fmtRp(r.profit) + ' per pesanan • margin ' + fmtPct(r.margin) + '</small></div>';
+  html += '<div class="kpi">'
+    + '<div class="box"><div class="lb">Harga setelah diskon / pcs</div><div class="vl">' + fmtRp(r.priceAfter) + '</div></div>'
+    + '<div class="box"><div class="lb">Total potongan</div><div class="vl">' + fmtRp(r.feesTotal) + ' <small>(' + fmtPct(r.feesPct) + ')</small></div></div>'
+    + '<div class="box"><div class="lb">Pendapatan bersih</div><div class="vl">' + fmtRp(r.netIncome) + '</div></div>'
+    + '<div class="box"><div class="lb">Laba per pcs</div><div class="vl ' + (untung ? 'pos' : 'neg') + '">' + fmtRp(r.profitPerPcs) + '</div></div>'
+    + '</div>';
+  html += '<div class="card"><h2>Rincian per Pesanan</h2><table>';
+  html += '<tr><td>Omzet (harga setelah diskon × ' + r.qty + ')</td><td class="r">' + fmtRp(r.revenue) + '</td></tr>';
+  r.rows.forEach(function(row){
+    html += '<tr><td>− ' + row.label + ' <small>(' + fmtPct(row.pct) + ')</small></td><td class="r neg">' + fmtRp(-row.amount) + '</td></tr>';
+  });
+  html += '<tr class="tot"><td>Total potongan (' + fmtPct(r.feesPct) + ' dari omzet)</td><td class="r">' + fmtRp(-r.feesTotal) + '</td></tr>';
+  html += '<tr><td>Pendapatan bersih dari platform</td><td class="r">' + fmtRp(r.netIncome) + '</td></tr>';
+  html += '<tr><td>− HPP/modal (' + r.qty + ' pcs)</td><td class="r neg">' + fmtRp(-r.cogs) + '</td></tr>';
+  if (r.packing > 0) html += '<tr><td>− Packing</td><td class="r neg">' + fmtRp(-r.packing) + '</td></tr>';
+  if (r.ship > 0) html += '<tr><td>− Ongkir ditanggung seller</td><td class="r neg">' + fmtRp(-r.ship) + '</td></tr>';
+  if (r.ad > 0) html += '<tr><td>− Biaya iklan</td><td class="r neg">' + fmtRp(-r.ad) + '</td></tr>';
+  html += '<tr class="profit"><td>Laba bersih per pesanan</td><td class="r ' + (untung ? 'pos' : 'neg') + '">' + fmtRp(r.profit) + '</td></tr>';
+  html += '</table></div>';
+  html += '<div class="kpi">'
+    + '<div class="box"><div class="lb">Harga jual minimum untuk margin ' + fmtPct(target) + '</div><div class="vl">' + (minPrice === null ? 'Tidak tercapai' : fmtRp(minPrice)) + '</div></div>'
+    + '<div class="box"><div class="lb">Diskon maksimum masih aman (dari harga coret)</div><div class="vl">' + (maxDisc === null ? 'Harga sekarang saja rugi' : fmtPct(maxDisc)) + '</div></div>'
+    + '<div class="box"><div class="lb">BEP ROAS iklan (di bawah ini iklan boncos)</div><div class="vl">' + (r.bepRoas === null ? '—' : (Math.round(r.bepRoas * 100) / 100).toString().replace('.', ',') + 'x') + '</div></div>'
+    + '<div class="box"><div class="lb">Margin bersih</div><div class="vl ' + (untung ? 'pos' : 'neg') + '">' + fmtPct(r.margin) + '</div></div>'
+    + '</div>';
+  if (typeof afterRender === 'function') html += afterRender(inp, r);
+  el('resultBox').innerHTML = html;
+}
+function summaryText(){
+  if (!lastResult) render();
+  var r = lastResult, inp = lastInput;
+  var plat = inp.platform === 'tiktok' ? 'TikTok Shop' : 'Shopee';
+  var lines = [];
+  lines.push('🧮 Margin Marketplace Anti Boncos');
+  lines.push((inp.name || 'Produk') + ' — ' + plat);
+  lines.push('Harga ' + fmtRp(r.listPrice) + (r.discount > 0 ? ' diskon ' + fmtPct(r.discount) + ' → ' + fmtRp(r.priceAfter) : '') + ' × ' + r.qty + ' pcs');
+  lines.push('Omzet: ' + fmtRp(r.revenue));
+  r.rows.forEach(function(row){ lines.push('− ' + row.label + ': ' + fmtRp(row.amount) + ' (' + fmtPct(row.pct) + ')'); });
+  lines.push('Total potongan: ' + fmtRp(r.feesTotal) + ' (' + fmtPct(r.feesPct) + ')');
+  lines.push('Pendapatan bersih: ' + fmtRp(r.netIncome));
+  lines.push('Laba bersih: ' + fmtRp(r.profit) + '/pesanan (' + fmtRp(r.profitPerPcs) + '/pcs), margin ' + fmtPct(r.margin));
+  lines.push(r.profit >= 0 ? 'Status: UNTUNG ✅' : 'Status: RUGI 🚨 — naikkan harga / turunkan diskon');
+  lines.push('Preset tarif per 1 Des 2026, bisa berbeda per toko.');
+  return lines.join('\n');
+}
+function applyPreset(platform){
+  var p = PRESETS[platform]; if (!p) return;
+  el('v_admin').value = p.admin; el('on_admin').checked = true;
+  el('v_gox').value = p.gox; el('on_gox').checked = p.gox > 0;
+  el('v_goxcap').value = p.goxcap;
+  el('v_hemat').value = p.hemat; el('on_hemat').checked = p.hemat > 0;
+  el('v_layanan').value = p.layanan; el('on_layanan').checked = p.layanan > 0;
+  el('v_pph').value = p.pph; el('on_pph').checked = true;
+}
+function init(){
+  document.querySelectorAll('#tabBar button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#tabBar button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      var panel = el('panel-' + btn.getAttribute('data-tab'));
+      if (panel) panel.classList.add('active');
+      if (typeof onTab === 'function') onTab(btn.getAttribute('data-tab'));
+      window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll('#panel-hitung input, #panel-hitung select').forEach(function(inp){
+    inp.addEventListener('input', render);
+    inp.addEventListener('change', render);
+  });
+  el('inPlatform').addEventListener('change', function(){ applyPreset(this.value); render(); });
+  el('btnCopy').addEventListener('click', function(){ copyText(summaryText()); });
+  if (typeof initPro === 'function') initPro();
+  render();
+}
+if (typeof document !== 'undefined' && document.getElementById && document.getElementById('panel-hitung')) init();
+
+</script>
+</body>
+</html>

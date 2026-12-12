@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tracker Affiliate &amp; Sampel — Angka Satu</title>
+<style>
+:root{
+  --bg:#0b1226; --card:#141e3d; --card2:#1a2650; --line:#26336b;
+  --text:#eef1ff; --muted:#9aa6cc; --gold:#e8c15a; --gold2:#c99a2e;
+  --red:#ff5a5a; --yellow:#ffc94d; --green:#3ddc97; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;padding-bottom:84px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{padding:18px 0 10px;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#1a2650,#0e1734);border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:19px;letter-spacing:.5px;flex:none}
+header h1{font-size:18px;line-height:1.2}
+header p{color:var(--muted);font-size:12.5px}
+.badge{margin-left:auto;flex:none;background:var(--gold);color:#231a02;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.6px}
+.badge.free{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+section.tab{display:none;padding:8px 0 20px}
+section.tab.active{display:block}
+h2{font-size:16px;margin:14px 0 10px}
+h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 10px;text-align:center}
+.stat .num{font-size:20px;font-weight:800;color:var(--gold);word-break:break-word}
+.stat .lbl{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;background:#0e1734;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold2)}
+textarea{resize:vertical;min-height:56px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;width:100%;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#231a02;font-weight:800;border:none;border-radius:12px;padding:13px;font-size:15px;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.small{width:auto;padding:7px 12px;font-size:13px;margin-top:0;border-radius:9px}
+.msg{display:none;border-radius:10px;padding:11px 12px;margin-top:12px;font-size:13.5px}
+.msg.err{display:block;background:rgba(255,90,90,.13);border:1px solid var(--red);color:#ffb3b3}
+.msg.ok{display:block;background:rgba(61,220,151,.12);border:1px solid var(--green);color:#a9f2d2}
+.msg a{color:var(--gold);font-weight:700}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.item.overdue{border-left-color:var(--red)}
+.item.soon{border-left-color:var(--yellow)}
+.item.done{opacity:.62;border-left-color:var(--green)}
+.item .top{display:flex;align-items:flex-start;gap:8px}
+.item .name{font-weight:700;font-size:15.5px;flex:1;word-break:break-word}
+.pill{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+.pill.red{background:rgba(255,90,90,.16);color:#ff9c9c;border:1px solid var(--red)}
+.pill.yellow{background:rgba(255,201,77,.14);color:var(--yellow);border:1px solid var(--yellow)}
+.pill.green{background:rgba(61,220,151,.13);color:var(--green);border:1px solid var(--green)}
+.pill.grey{background:#0e1734;color:var(--muted);border:1px solid var(--line)}
+.meta{color:var(--muted);font-size:13px;margin-top:5px;word-break:break-word}
+.meta b{color:var(--text);font-weight:600}
+.meta a{color:var(--gold);word-break:break-all}
+.item .actions{display:flex;gap:8px;margin-top:11px;align-items:center;flex-wrap:wrap}
+.item .actions select{width:auto;flex:1;min-width:140px;padding:9px 10px;font-size:13.5px}
+.icon-btn{background:#0e1734;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:8px 11px;font-size:13px;cursor:pointer}
+.icon-btn.danger{color:#ff9c9c}
+.empty{text-align:center;color:var(--muted);padding:26px 16px;border:1px dashed var(--line);border-radius:var(--radius);font-size:14px}
+.total-line{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:12px}
+.total-line .amt{font-size:19px;font-weight:800;color:var(--gold)}
+.calc-result{background:var(--card2);border:1px solid var(--gold2);border-radius:var(--radius);padding:14px;margin-top:14px}
+.calc-result .big{font-size:24px;font-weight:800;color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right}
+.locked{text-align:center;padding:28px 18px}
+.locked .lock{font-size:38px}
+.locked h3{margin:10px 0 6px;font-size:17px}
+.locked p{color:var(--muted);font-size:14px}
+.locked ul{text-align:left;margin:14px auto 4px;max-width:340px;color:var(--text);font-size:14px;padding-left:20px}
+.locked li{margin-bottom:6px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 14px 8px}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,16,38,.97);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;color:var(--muted);font-size:11px;font-family:inherit;padding:9px 2px 8px;cursor:pointer;line-height:1.25}
+nav button .ic{display:block;font-size:19px;margin-bottom:2px}
+nav button.active{color:var(--gold);font-weight:700}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">A1</div>
+  <div>
+    <h1>Tracker Affiliate &amp; Sampel</h1>
+    <p>Sampel brand • deadline konten • komisi</p>
+  </div>
+  <span class="badge free">GRATIS</span>
+</header>
+
+<!-- ===== BERANDA ===== -->
+<section class="tab active" id="tab-beranda">
+  <div id="warn-box"></div>
+  <div class="grid3">
+    <div class="stat"><div class="num" id="st-active">0</div><div class="lbl">Sampel aktif</div></div>
+    <div class="stat"><div class="num" id="st-nearest">—</div><div class="lbl">Deadline terdekat</div></div>
+    <div class="stat"><div class="num" id="st-commission">Rp0</div><div class="lbl">Komisi bulan ini</div></div>
+  </div>
+  <h2>Deadline terdekat</h2>
+  <div id="home-deadlines"></div>
+  <h2>Komisi terakhir</h2>
+  <div id="home-commissions"></div>
+</section>
+
+<!-- ===== SAMPEL ===== -->
+<section class="tab" id="tab-sampel">
+  <h2 id="sample-form-title">Catat sampel baru</h2>
+  <div class="card">
+    <label>Nama produk *</label>
+    <input id="s-product" type="text" placeholder="cth: Serum Vitamin C 20ml">
+    <div class="row2">
+      <div><label>Brand / toko</label><input id="s-brand" type="text" placeholder="cth: GlowSkin Official"></div>
+      <div><label>Platform</label>
+        <select id="s-platform">
+          <option>TikTok Shop</option><option>Shopee Affiliate</option><option>Tokopedia</option>
+          <option>Lazada</option><option>Blibli</option><option>Brand Langsung</option><option>Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label>Tanggal terima</label><input id="s-received" type="date"></div>
+      <div><label>Deadline posting *</label><input id="s-deadline" type="date"></div>
+    </div>
+    <label>Link konten (setelah posting)</label>
+    <input id="s-link" type="url" placeholder="Link video / konten kamu">
+    <label>Catatan brief</label>
+    <textarea id="s-notes" placeholder="cth: wajib sebut harga promo, tag akun brand, video min. 30 detik"></textarea>
+    <button class="btn" id="s-submit" onclick="AST.submitSample()">+ Simpan Sampel</button>
+    <button class="btn ghost" id="s-cancel" style="display:none" onclick="AST.cancelEditSample()">Batal edit</button>
+    <div class="msg" id="s-msg"></div>
+  </div>
+  <h2>Daftar sampel &amp; deadline</h2>
+  <p class="hint" style="margin-bottom:10px">Terurut dari deadline terdekat. <span style="color:#ff9c9c;font-weight:700">Merah</span> = lewat deadline, <span style="color:var(--yellow);font-weight:700">kuning</span> = H-3 atau kurang.</p>
+  <div id="sample-list"></div>
+</section>
+
+<!-- ===== KOMISI ===== -->
+<section class="tab" id="tab-komisi">
+  <h2>Catat komisi</h2>
+  <div class="card">
+    <div class="row2">
+      <div><label>Tanggal</label><input id="c-date" type="date"></div>
+      <div><label>Platform</label>
+        <select id="c-platform">
+          <option>TikTok Shop</option><option>Shopee Affiliate</option><option>Tokopedia</option>
+          <option>Lazada</option><option>Blibli</option><option>Brand Langsung</option><option>Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label>Produk</label><input id="c-product" type="text" placeholder="cth: Serum Vitamin C"></div>
+      <div><label>Brand / toko</label><input id="c-brand" type="text" placeholder="cth: GlowSkin Official"></div>
+    </div>
+    <div class="row2">
+      <div><label>Nilai penjualan (Rp)</label><input id="c-sales" type="text" inputmode="numeric" placeholder="cth: 200.000" oninput="AST.autoCommission()"></div>
+      <div><label>Komisi (%)</label><input id="c-percent" type="text" inputmode="decimal" placeholder="cth: 10" oninput="AST.autoCommission()"></div>
+    </div>
+    <label>Komisi diterima (Rp) — otomatis, bisa diubah manual</label>
+    <input id="c-amount" type="text" inputmode="numeric" placeholder="cth: 20.000">
+    <p class="hint">Isi penjualan + persen, komisi terhitung sendiri. Atau kosongkan keduanya dan isi komisi langsung.</p>
+    <button class="btn" onclick="AST.submitCommission()">+ Simpan Komisi</button>
+    <div class="msg" id="c-msg"></div>
+  </div>
+  <div class="total-line"><span>Total komisi bulan ini</span><span class="amt" id="c-month-total">Rp0</span></div>
+  <h2>Catatan komisi</h2>
+  <div id="commission-list"></div>
+</section>
+
+<!-- ===== KALKULATOR ===== -->
+<section class="tab" id="tab-kalkulator">
+  <h2>Kalkulator komisi cepat</h2>
+  <div class="card">
+    <label>Harga produk (Rp)</label>
+    <input id="k-price" type="text" inputmode="numeric" placeholder="cth: 99.000" oninput="AST.renderCalc()">
+    <div class="row2">
+      <div><label>Komisi (%)</label><input id="k-percent" type="text" inputmode="decimal" placeholder="cth: 15" oninput="AST.renderCalc()"></div>
+      <div><label>Estimasi penjualan (unit)</label><input id="k-units" type="text" inputmode="numeric" placeholder="cth: 100" oninput="AST.renderCalc()"></div>
+    </div>
+    <div class="calc-result" id="k-result"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Cara baca hasilnya</h2>
+    <p class="meta">Komisi per penjualan = harga produk × persen komisi. Proyeksi = komisi per penjualan × estimasi unit terjual. Pakai ini sebelum ambil sampel: produk murah dengan komisi kecil butuh volume besar untuk terasa hasilnya.</p>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section class="tab" id="tab-dashboard">
+  <div id="dashboard-locked" class="card locked">
+    <div class="lock">🔒</div>
+    <h3>Dashboard Profit — fitur Pro</h3>
+    <p>Lihat penghasilanmu sebagai bisnis, bukan sekadar catatan.</p>
+    <ul>
+      <li>Sampel &amp; komisi tanpa batas</li>
+      <li>Peringatan deadline H-3 / H-1 di beranda</li>
+      <li>Grafik komisi per bulan, per brand, per platform</li>
+      <li>ROI per brand: sampel diterima vs komisi dihasilkan</li>
+      <li>Riwayat lengkap + filter, ekspor CSV</li>
+      <li>Backup &amp; restore data (JSON)</li>
+    </ul>
+    <a class="btn" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro — Rp49.000 lifetime</a>
+  </div>
+
+</section>
+
+<footer>Versi Gratis — fitur lengkap di versi Pro: <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">lynk.id/angkasatoe</a></footer>
+</div>
+
+<nav>
+  <button id="nav-beranda" class="active" onclick="AST.switchTab('beranda')"><span class="ic">🏠</span>Beranda</button>
+  <button id="nav-sampel" onclick="AST.switchTab('sampel')"><span class="ic">📦</span>Sampel</button>
+  <button id="nav-komisi" onclick="AST.switchTab('komisi')"><span class="ic">💰</span>Komisi</button>
+  <button id="nav-kalkulator" onclick="AST.switchTab('kalkulator')"><span class="ic">🧮</span>Kalkulator</button>
+  <button id="nav-dashboard" onclick="AST.switchTab('dashboard')"><span class="ic">📊</span>Dashboard 🔒</button>
+</nav>
+
+<script>
+'use strict';
+var PRO = false;
+var FREE_MAX_ACTIVE_SAMPLES = 10;
+var FREE_MAX_COMMISSIONS = 30;
+var LS_SAMPLES = 'ast_samples_v1';
+var LS_COMMISSIONS = 'ast_commissions_v1';
+var MONTHS_ID = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var STATUS_LABEL = {belum:'Belum dibuat', posting:'Sudah posting', selesai:'Selesai'};
+
+var state = {samples:[], commissions:[]};
+var editingSampleId = null;
+var proHooks = {}; /* diisi blok Pro; kosong di Gratis */
+
+function loadState(){
+  try{
+    var s = localStorage.getItem(LS_SAMPLES);
+    var c = localStorage.getItem(LS_COMMISSIONS);
+    state.samples = s ? JSON.parse(s) : [];
+    state.commissions = c ? JSON.parse(c) : [];
+    if(!Array.isArray(state.samples)) state.samples = [];
+    if(!Array.isArray(state.commissions)) state.commissions = [];
+  }catch(e){ state = {samples:[], commissions:[]}; }
+}
+function saveState(){
+  try{
+    localStorage.setItem(LS_SAMPLES, JSON.stringify(state.samples));
+    localStorage.setItem(LS_COMMISSIONS, JSON.stringify(state.commissions));
+  }catch(e){}
+}
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+  });
+}
+function formatRp(n){
+  n = Math.round(Number(n) || 0);
+  var neg = n < 0; n = Math.abs(n);
+  return (neg ? '-Rp' : 'Rp') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function parseRp(v){
+  if(typeof v === 'number') return v;
+  var digits = String(v == null ? '' : v).replace(/[^\d]/g, '');
+  return digits ? parseInt(digits, 10) : 0;
+}
+function parsePercent(v){
+  if(typeof v === 'number') return v;
+  var n = parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/[^\d.]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function toISODate(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+function todayISO(){ return toISODate(new Date()); }
+function parseISODate(s){
+  if(!s) return null;
+  var p = String(s).split('-');
+  if(p.length !== 3) return null;
+  var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+  return isNaN(d.getTime()) ? null : d;
+}
+function formatDateID(iso){
+  var d = parseISODate(iso);
+  if(!d) return '-';
+  return d.getDate() + ' ' + MONTHS_ID[d.getMonth()] + ' ' + d.getFullYear();
+}
+function diffDays(fromISO, toISO){
+  var a = parseISODate(fromISO), b = parseISODate(toISO);
+  if(!a || !b) return null;
+  return Math.round((b - a) / 86400000);
+}
+/* Info deadline relatif terhadap hari ini: diff<0 lewat, 0 hari ini, 1 = H-1, dst. */
+function deadlineInfo(sample, today){
+  today = today || todayISO();
+  var diff = diffDays(today, sample.deadline);
+  if(diff === null) return {diff:null, label:'-', cls:'grey'};
+  if(sample.status === 'selesai') return {diff:diff, label:'Selesai', cls:'green'};
+  if(diff < 0) return {diff:diff, label:'Lewat ' + Math.abs(diff) + ' hari', cls:'red'};
+  if(diff === 0) return {diff:diff, label:'Hari ini!', cls:'red'};
+  if(diff === 1) return {diff:diff, label:'H-1 (besok)', cls:'yellow'};
+  if(diff <= 3) return {diff:diff, label:'H-' + diff, cls:'yellow'};
+  return {diff:diff, label:'H-' + diff, cls:'grey'};
+}
+function activeSamples(){
+  return state.samples.filter(function(s){ return s.status !== 'selesai'; });
+}
+function sortedSamples(){
+  return state.samples.slice().sort(function(a,b){
+    var da = a.status === 'selesai' ? 1 : 0, db = b.status === 'selesai' ? 1 : 0;
+    if(da !== db) return da - db;
+    return String(a.deadline).localeCompare(String(b.deadline));
+  });
+}
+function addSample(data){
+  data = data || {};
+  var product = String(data.product || '').trim();
+  if(!product) return {ok:false, error:'Nama produk wajib diisi.'};
+  if(!parseISODate(data.deadline)) return {ok:false, error:'Deadline posting wajib diisi.'};
+  var status = STATUS_LABEL[data.status] ? data.status : 'belum';
+  if(!PRO && status !== 'selesai' && activeSamples().length >= FREE_MAX_ACTIVE_SAMPLES){
+    return {ok:false, limit:true, error:'Versi Gratis maks ' + FREE_MAX_ACTIVE_SAMPLES + ' sampel aktif. Selesaikan sampel lama atau upgrade ke Pro untuk tanpa batas.'};
+  }
+  var sample = {
+    id: uid(), product: product, brand: String(data.brand || '').trim(),
+    platform: String(data.platform || 'Lainnya'),
+    received: parseISODate(data.received) ? data.received : todayISO(),
+    deadline: data.deadline, status: status,
+    link: String(data.link || '').trim(), notes: String(data.notes || '').trim(),
+    createdAt: Date.now()
+  };
+  state.samples.push(sample);
+  saveState();
+  return {ok:true, sample:sample};
+}
+function updateSample(id, data){
+  for(var i=0;i<state.samples.length;i++){
+    if(state.samples[i].id === id){
+      var s = state.samples[i];
+      ['product','brand','platform','received','deadline','link','notes'].forEach(function(k){
+        if(data[k] !== undefined) s[k] = typeof data[k] === 'string' ? data[k].trim() : data[k];
+      });
+      if(data.status && STATUS_LABEL[data.status]) s.status = data.status;
+      saveState();
+      return {ok:true, sample:s};
+    }
+  }
+  return {ok:false, error:'Sampel tidak ditemukan.'};
+}
+function setSampleStatus(id, status){
+  if(!STATUS_LABEL[status]) return {ok:false};
+  return updateSample(id, {status:status});
+}
+function deleteSample(id){
+  state.samples = state.samples.filter(function(s){ return s.id !== id; });
+  saveState();
+  return {ok:true};
+}
+function commissionAmount(sales, percent){ return Math.round((Number(sales)||0) * (Number(percent)||0) / 100); }
+function addCommission(data){
+  data = data || {};
+  var sales = parseRp(data.sales), percent = parsePercent(data.percent);
+  var amount = (data.amount !== undefined && data.amount !== null && String(data.amount).trim() !== '')
+    ? parseRp(data.amount) : commissionAmount(sales, percent);
+  if(amount <= 0) return {ok:false, error:'Komisi harus lebih dari Rp0. Isi penjualan + persen, atau isi komisi langsung.'};
+  if(!PRO && state.commissions.length >= FREE_MAX_COMMISSIONS){
+    return {ok:false, limit:true, error:'Versi Gratis maks ' + FREE_MAX_COMMISSIONS + ' catatan komisi. Upgrade ke Pro untuk riwayat tanpa batas + ekspor CSV.'};
+  }
+  var entry = {
+    id: uid(), date: parseISODate(data.date) ? data.date : todayISO(),
+    product: String(data.product || '').trim(), brand: String(data.brand || '').trim(),
+    platform: String(data.platform || 'Lainnya'),
+    sales: sales, percent: percent, amount: amount, createdAt: Date.now()
+  };
+  state.commissions.push(entry);
+  saveState();
+  return {ok:true, entry:entry};
+}
+function deleteCommission(id){
+  state.commissions = state.commissions.filter(function(c){ return c.id !== id; });
+  saveState();
+  return {ok:true};
+}
+function sortedCommissions(){
+  return state.commissions.slice().sort(function(a,b){
+    if(a.date !== b.date) return String(b.date).localeCompare(String(a.date));
+    return (b.createdAt||0) - (a.createdAt||0);
+  });
+}
+function commissionInMonth(ym){
+  return state.commissions.reduce(function(sum,c){
+    return sum + (String(c.date).slice(0,7) === ym ? (Number(c.amount)||0) : 0);
+  }, 0);
+}
+function summary(today){
+  today = today || todayISO();
+  var act = activeSamples();
+  var nearest = null;
+  act.forEach(function(s){
+    var info = deadlineInfo(s, today);
+    if(info.diff === null) return;
+    if(!nearest || info.diff < nearest.info.diff) nearest = {sample:s, info:info};
+  });
+  return {
+    activeSamples: act.length,
+    totalSamples: state.samples.length,
+    nearestDeadline: nearest,
+    commissionThisMonth: commissionInMonth(today.slice(0,7)),
+    totalCommission: state.commissions.reduce(function(a,c){ return a + (Number(c.amount)||0); }, 0)
+  };
+}
+function calcCommission(price, percent, units){
+  var perSale = commissionAmount(parseRp(price), parsePercent(percent));
+  var u = parseRp(units);
+  return {perSale:perSale, units:u, total:perSale * u};
+}
+
+/* ===== Rendering ===== */
+function el(id){ return document.getElementById(id); }
+function showMsg(id, text, kind){
+  var m = el(id); if(!m) return;
+  m.className = 'msg ' + (kind || 'err');
+  m.innerHTML = text;
+}
+function hideMsg(id){ var m = el(id); if(m){ m.className = 'msg'; m.innerHTML = ''; } }
+
+function sampleItemHTML(s){
+  var info = deadlineInfo(s);
+  var cls = s.status === 'selesai' ? 'done' : (info.diff !== null && info.diff < 0 ? 'overdue' : (info.diff !== null && info.diff <= 3 ? 'soon' : ''));
+  var meta = [];
+  if(s.brand) meta.push('<b>' + esc(s.brand) + '</b>');
+  meta.push(esc(s.platform));
+  meta.push('Terima ' + formatDateID(s.received));
+  meta.push('Deadline <b>' + formatDateID(s.deadline) + '</b>');
+  var html = '<div class="item ' + cls + '">'
+    + '<div class="top"><div class="name">' + esc(s.product) + '</div>'
+    + '<span class="pill ' + info.cls + '">' + esc(info.label) + '</span></div>'
+    + '<div class="meta">' + meta.join(' • ') + '</div>';
+  if(s.notes) html += '<div class="meta">📝 ' + esc(s.notes) + '</div>';
+  if(s.link) html += '<div class="meta">🔗 <a href="' + esc(s.link) + '" target="_blank" rel="noopener">' + esc(s.link) + '</a></div>';
+  html += '<div class="actions">'
+    + '<select onchange="AST.setStatusUI(\'' + s.id + '\', this.value)">'
+    + '<option value="belum"' + (s.status==='belum'?' selected':'') + '>Belum dibuat</option>'
+    + '<option value="posting"' + (s.status==='posting'?' selected':'') + '>Sudah posting</option>'
+    + '<option value="selesai"' + (s.status==='selesai'?' selected':'') + '>Selesai</option>'
+    + '</select>'
+    + '<button class="icon-btn" onclick="AST.editSampleUI(\'' + s.id + '\')">✏️ Edit</button>'
+    + '<button class="icon-btn danger" onclick="AST.deleteSampleUI(\'' + s.id + '\')">🗑</button>'
+    + '</div></div>';
+  return html;
+}
+function commissionItemHTML(c){
+  var meta = [formatDateID(c.date), esc(c.platform)];
+  if(c.brand) meta.push('<b>' + esc(c.brand) + '</b>');
+  if(c.sales > 0) meta.push('Penjualan ' + formatRp(c.sales) + (c.percent ? ' × ' + c.percent + '%' : ''));
+  return '<div class="item"><div class="top"><div class="name">' + esc(c.product || 'Komisi') + '</div>'
+    + '<span class="pill green">' + formatRp(c.amount) + '</span></div>'
+    + '<div class="meta">' + meta.join(' • ') + '</div>'
+    + '<div class="actions"><button class="icon-btn danger" onclick="AST.deleteCommissionUI(\'' + c.id + '\')">🗑 Hapus</button></div></div>';
+}
+function renderBeranda(){
+  var sum = summary();
+  el('st-active').textContent = sum.activeSamples;
+  el('st-nearest').textContent = sum.nearestDeadline ? sum.nearestDeadline.info.label.replace(' (besok)','') : '—';
+  el('st-commission').textContent = formatRp(sum.commissionThisMonth);
+  var upcoming = sortedSamples().filter(function(s){ return s.status !== 'selesai'; }).slice(0,3);
+  el('home-deadlines').innerHTML = upcoming.length
+    ? upcoming.map(sampleItemHTML).join('')
+    : '<div class="empty">Belum ada sampel aktif.<br>Catat sampel pertamamu di tab 📦 Sampel.</div>';
+  var last = sortedCommissions().slice(0,3);
+  el('home-commissions').innerHTML = last.length
+    ? last.map(commissionItemHTML).join('')
+    : '<div class="empty">Belum ada komisi tercatat.<br>Catat komisi pertamamu di tab 💰 Komisi.</div>';
+  if(proHooks.warnings) proHooks.warnings();
+}
+function renderSamples(){
+  var list = sortedSamples();
+  el('sample-list').innerHTML = list.length
+    ? list.map(sampleItemHTML).join('')
+    : '<div class="empty">Belum ada sampel. Isi form di atas untuk mencatat sampel pertamamu.</div>';
+}
+function renderCommissions(){
+  el('c-month-total').textContent = formatRp(commissionInMonth(todayISO().slice(0,7)));
+  var list = sortedCommissions();
+  el('commission-list').innerHTML = list.length
+    ? list.map(commissionItemHTML).join('')
+    : '<div class="empty">Belum ada catatan komisi.</div>';
+}
+function renderCalc(){
+  var price = el('k-price').value, percent = el('k-percent').value, units = el('k-units').value;
+  var r = calcCommission(price, percent, units);
+  var rows = [10,50,100,500].map(function(u){
+    return '<tr><td>' + u + ' unit terjual</td><td class="r"><b>' + formatRp(r.perSale * u) + '</b></td></tr>';
+  }).join('');
+  el('k-result').innerHTML =
+    '<div class="meta">Komisi per penjualan</div><div class="big">' + formatRp(r.perSale) + '</div>'
+    + (r.units > 0 ? '<div class="meta" style="margin-top:6px">Proyeksi ' + r.units + ' unit: <b style="color:var(--gold)">' + formatRp(r.total) + '</b></div>' : '')
+    + '<table><tr><th>Skenario</th><th class="r">Proyeksi komisi</th></tr>' + rows + '</table>';
+}
+function renderAll(){
+  renderBeranda(); renderSamples(); renderCommissions(); renderCalc();
+  if(proHooks.dashboard) proHooks.dashboard();
+}
+function switchTab(name){
+  ['beranda','sampel','komisi','kalkulator','dashboard'].forEach(function(t){
+    el('tab-' + t).className = 'tab' + (t === name ? ' active' : '');
+    el('nav-' + t).className = (t === name ? 'active' : '');
+  });
+  window.scrollTo(0,0);
+}
+
+/* ===== Form handlers ===== */
+function submitSample(){
+  var data = {
+    product: el('s-product').value, brand: el('s-brand').value, platform: el('s-platform').value,
+    received: el('s-received').value, deadline: el('s-deadline').value,
+    link: el('s-link').value, notes: el('s-notes').value
+  };
+  var res = editingSampleId ? updateSample(editingSampleId, data) : addSample(data);
+  if(!res.ok){
+    showMsg('s-msg', esc(res.error) + (res.limit ? ' <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro →</a>' : ''), 'err');
+    return;
+  }
+  hideMsg('s-msg');
+  cancelEditSample();
+  el('s-product').value = ''; el('s-brand').value = ''; el('s-link').value = ''; el('s-notes').value = '';
+  renderAll();
+  showMsg('s-msg', '✅ Sampel tersimpan. Deadline ' + formatDateID(res.sample.deadline) + ' (' + deadlineInfo(res.sample).label + ').', 'ok');
+}
+function editSampleUI(id){
+  var s = null;
+  state.samples.forEach(function(x){ if(x.id === id) s = x; });
+  if(!s) return;
+  editingSampleId = id;
+  el('s-product').value = s.product; el('s-brand').value = s.brand; el('s-platform').value = s.platform;
+  el('s-received').value = s.received; el('s-deadline').value = s.deadline;
+  el('s-link').value = s.link; el('s-notes').value = s.notes;
+  el('sample-form-title').textContent = 'Edit sampel';
+  el('s-submit').textContent = '💾 Simpan Perubahan';
+  el('s-cancel').style.display = 'block';
+  switchTab('sampel');
+  window.scrollTo(0,0);
+}
+function cancelEditSample(){
+  editingSampleId = null;
+  el('sample-form-title').textContent = 'Catat sampel baru';
+  el('s-submit').textContent = '+ Simpan Sampel';
+  el('s-cancel').style.display = 'none';
+}
+function setStatusUI(id, status){ setSampleStatus(id, status); renderAll(); }
+function deleteSampleUI(id){
+  if(typeof confirm === 'function' && !confirm('Hapus sampel ini?')) return;
+  deleteSample(id); renderAll();
+}
+function autoCommission(){
+  var sales = parseRp(el('c-sales').value), percent = parsePercent(el('c-percent').value);
+  if(sales > 0 && percent > 0) el('c-amount').value = commissionAmount(sales, percent);
+}
+function submitCommission(){
+  var res = addCommission({
+    date: el('c-date').value, product: el('c-product').value, brand: el('c-brand').value,
+    platform: el('c-platform').value, sales: el('c-sales').value,
+    percent: el('c-percent').value, amount: el('c-amount').value
+  });
+  if(!res.ok){
+    showMsg('c-msg', esc(res.error) + (res.limit ? ' <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro →</a>' : ''), 'err');
+    return;
+  }
+  el('c-product').value = ''; el('c-sales').value = ''; el('c-percent').value = ''; el('c-amount').value = '';
+  renderAll();
+  showMsg('c-msg', '✅ Komisi ' + formatRp(res.entry.amount) + ' tersimpan.', 'ok');
+}
+function deleteCommissionUI(id){
+  if(typeof confirm === 'function' && !confirm('Hapus catatan komisi ini?')) return;
+  deleteCommission(id); renderAll();
+}
+
+
+
+/* ===== Init & ekspor API ===== */
+function init(){
+  loadState();
+  var today = todayISO();
+  var plus7 = new Date(); plus7.setDate(plus7.getDate() + 7);
+  if(el('s-received')) el('s-received').value = today;
+  if(el('s-deadline')) el('s-deadline').value = toISODate(plus7);
+  if(el('c-date')) el('c-date').value = today;
+  renderAll();
+}
+var AST = {
+  PRO: PRO, state: state,
+  addSample: addSample, updateSample: updateSample, setSampleStatus: setSampleStatus,
+  deleteSample: deleteSample, addCommission: addCommission, deleteCommission: deleteCommission,
+  summary: summary, calcCommission: calcCommission, commissionAmount: commissionAmount,
+  deadlineInfo: deadlineInfo, formatRp: formatRp, parseRp: parseRp, formatDateID: formatDateID,
+  activeSamples: activeSamples, sortedSamples: sortedSamples, sortedCommissions: sortedCommissions,
+  commissionInMonth: commissionInMonth, loadState: loadState, saveState: saveState,
+  switchTab: switchTab, submitSample: submitSample, editSampleUI: editSampleUI,
+  cancelEditSample: cancelEditSample, setStatusUI: setStatusUI, deleteSampleUI: deleteSampleUI,
+  autoCommission: autoCommission, submitCommission: submitCommission,
+  deleteCommissionUI: deleteCommissionUI, renderCalc: renderCalc, renderAll: renderAll
+};
+
+if(typeof window !== 'undefined') window.AST = AST;
+if(typeof document !== 'undefined' && document.getElementById && document.getElementById('tab-beranda')) init();
+</script>
+</body>
+</html>

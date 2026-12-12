@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaji Karyawan SatSet Gratis — Angka Satu</title>
+<style>
+:root{
+  --bg:#0b1226; --card:#141e3d; --card2:#1a2650; --line:#26336b;
+  --gold:#e8c15a; --gold2:#c99b2f; --text:#f4edd9; --muted:#9aa3c0;
+  --red:#f87171; --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:15px;line-height:1.45}
+.app{max-width:640px;margin:0 auto;padding:0 14px 96px}
+header{padding:20px 2px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:50%;flex:0 0 46px;
+  background:radial-gradient(circle at 35% 30%,#f6dd8f,var(--gold) 55%,var(--gold2));
+  color:#231a02;font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:17px;box-shadow:0 4px 14px rgba(232,193,90,.35)}
+header h1{font-size:19px;margin:0;line-height:1.2}
+header .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.badge{display:inline-block;background:var(--gold);color:#231a02;font-weight:700;
+  font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin:14px 0}
+.card h2{font-size:16px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:#0e1734;border:1px solid var(--line);
+  color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:inline-block;background:var(--gold);color:#231a02;border:none;font-weight:700;
+  padding:12px 18px;border-radius:11px;font-size:15px;cursor:pointer;text-align:center;
+  text-decoration:none;width:100%}
+.btn.secondary{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.small-btn{width:auto;padding:7px 13px;font-size:13px;border-radius:9px}
+.btn.danger{background:transparent;color:var(--red);border:1px solid #5b2b3a}
+.btn:disabled{opacity:.45}
+.btn-row{display:flex;gap:10px;margin-top:14px}.btn-row>*{flex:1}
+.emp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.emp-name{font-weight:700;font-size:16px}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--line);color:var(--gold);
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.net{font-size:20px;font-weight:800;color:var(--gold)}
+.breakdown{font-size:13px;color:var(--muted);margin-top:8px}
+.breakdown div{display:flex;justify-content:space-between;padding:2px 0}
+.breakdown .minus{color:var(--red)}
+.breakdown .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;
+  color:var(--text);font-weight:700;font-size:14px}
+.summary-big{font-size:26px;font-weight:800;color:var(--gold)}
+pre.slip{background:#0e1734;border:1px solid var(--line);border-radius:11px;padding:14px;
+  white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.55;margin:12px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#0e1734;border-top:1px solid var(--line);
+  display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:none;color:var(--muted);font-size:12px;
+  font-weight:700;padding:10px 2px 12px;cursor:pointer}
+nav.tabs button .ic{display:block;font-size:19px;margin-bottom:2px}
+nav.tabs button.active{color:var(--gold)}
+section.tab{display:none}section.tab.active{display:block}
+.locked{border:1px dashed var(--gold2);background:linear-gradient(180deg,#18224a,#121b3a)}
+.locked ul{margin:8px 0 14px;padding-left:20px}
+.locked li{margin:5px 0}
+.note{background:#101a3a;border-left:3px solid var(--gold);border-radius:8px;
+  padding:10px 12px;font-size:12.5px;color:var(--muted);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);
+  background:var(--gold);color:#231a02;font-weight:700;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;font-size:14px;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 10px 6px}
+footer a{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:22px 10px}
+#print-slip{display:none}
+@media print{
+  body{background:#fff}
+  .app,nav.tabs,.toast{display:none!important}
+  #print-slip{display:block;color:#111;font-family:Georgia,'Times New Roman',serif;
+    max-width:640px;margin:24px auto;padding:28px;border:1.5px solid #333}
+  #print-slip h2{margin:0;font-size:20px;text-align:center;letter-spacing:1px}
+  #print-slip .biz{text-align:center;font-size:15px;font-weight:700;margin-bottom:2px}
+  #print-slip .per{text-align:center;color:#444;margin-bottom:16px;font-size:13px}
+  #print-slip table{font-size:14px}
+  #print-slip th,#print-slip td{border-bottom:1px solid #bbb;padding:8px 6px}
+  #print-slip .net-row td{font-weight:800;font-size:16px;border-top:2px solid #333}
+  #print-slip .sign{display:flex;justify-content:space-between;margin-top:44px;font-size:13px}
+  #print-slip .sign div{text-align:center;width:42%}
+  #print-slip .sign .line{border-top:1px solid #333;margin-top:56px;padding-top:5px}
+  #print-slip .foot{margin-top:22px;font-size:11px;color:#666;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">A1</div>
+    <div>
+      <h1>Gaji Karyawan SatSet<span class="badge">Gratis</span></h1>
+      <div class="sub">Hitung gaji, absen &amp; kasbon karyawan UMKM — tanpa ribet</div>
+    </div>
+  </header>
+
+  <!-- ===== TAB KARYAWAN ===== -->
+  <section class="tab active" id="tab-karyawan">
+    <div class="card">
+      <h2 id="emp-form-title">Tambah Karyawan</h2>
+      <div class="muted" id="emp-limit-note"></div>
+      <label>Nama karyawan *</label>
+      <input id="f-name" type="text" placeholder="cth: Budi Santoso" autocomplete="off">
+      <div class="row">
+        <div>
+          <label>Jabatan (opsional)</label>
+          <input id="f-position" type="text" placeholder="cth: Kasir" autocomplete="off">
+        </div>
+        <div>
+          <label>Nomor WA (opsional)</label>
+          <input id="f-wa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="off">
+        </div>
+      </div>
+      <label>Tipe gaji</label>
+      <select id="f-type" onchange="onTypeChange()">
+        <option value="harian">Harian (dibayar per hari masuk)</option>
+        <option value="bulanan">Bulanan (gaji tetap per bulan)</option>
+      </select>
+      <label id="f-base-label">Gaji pokok per hari (Rp)</label>
+      <input id="f-base" type="number" inputmode="numeric" min="0" placeholder="cth: 100000">
+      <div class="row">
+        <div>
+          <label>Uang makan / hari masuk (Rp)</label>
+          <input id="f-meal" type="number" inputmode="numeric" min="0" placeholder="cth: 20000">
+        </div>
+        <div>
+          <label>Tarif lembur / jam (Rp)</label>
+          <input id="f-ot" type="number" inputmode="numeric" min="0" placeholder="cth: 15000">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="emp-save-btn" onclick="saveEmployeeForm()">Simpan Karyawan</button>
+        <button class="btn secondary" id="emp-cancel-btn" onclick="cancelEdit()" style="display:none">Batal</button>
+      </div>
+    </div>
+    <div id="emp-list"></div>
+  </section>
+
+  <!-- ===== TAB GAJI ===== -->
+  <section class="tab" id="tab-gaji">
+    <div class="card">
+      <h2>Periode Gaji</h2>
+      
+      <label>Nama periode</label>
+      <input id="period-name" type="text" placeholder="cth: Desember 2026" oninput="renamePeriod(this.value)">
+      <label>Hari kerja standar sebulan (untuk prorata gaji bulanan)</label>
+      <input id="std-days" type="number" inputmode="numeric" min="1" max="31" oninput="setStdDays(this.value)">
+      
+    </div>
+    <div id="entry-list"></div>
+    <div class="card" id="summary-card"></div>
+    <div class="note">Hitungan gaji bersih sederhana — belum termasuk PPh 21/BPJS.
+      Untuk kewajiban pajak &amp; BPJS, konsultasikan ke ahlinya.</div>
+  </section>
+
+  <!-- ===== TAB SLIP ===== -->
+  <section class="tab" id="tab-slip">
+    <div class="card">
+      <h2>Slip Gaji</h2>
+      <div class="muted">Slip teks siap kirim ke WhatsApp karyawan.</div>
+      <label>Pilih karyawan</label>
+      <select id="slip-emp" onchange="renderSlip()"></select>
+      <pre class="slip" id="slip-text">—</pre>
+      <div class="btn-row">
+        <button class="btn" onclick="copySlip()">Salin Slip</button>
+        <a class="btn secondary" id="slip-wa" href="#" target="_blank" rel="noopener">Kirim via WA</a>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ===== TAB LAINNYA ===== -->
+  <section class="tab" id="tab-lainnya">
+    <div class="card locked" id="pro-locked">
+      <h2>🔒 Fitur Pro</h2>
+      <div class="muted">Versi Gratis: maks 3 karyawan, 1 periode, slip teks WA.
+        Versi Pro membuka semuanya, sekali bayar, pakai selamanya:</div>
+      <ul>
+        <li>Karyawan <b>tanpa batas</b></li>
+        <li><b>Banyak periode</b> + riwayat gaji per karyawan antar periode</li>
+        <li><b>Slip PDF resmi</b> dengan nama usaha kamu</li>
+        <li><b>Pengingat kasbon</b> — sisa kasbon tercatat &amp; berkurang otomatis</li>
+        <li><b>Rekap per periode</b> + ekspor CSV</li>
+        <li><b>Backup &amp; restore</b> data (JSON)</li>
+      </ul>
+      <a class="btn" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade Pro — Rp49.000 Lifetime</a>
+    </div>
+    
+  </section>
+
+  <footer id="app-footer"></footer>
+</div>
+
+<nav class="tabs">
+  <button id="nav-karyawan" class="active" onclick="showTab('karyawan')"><span class="ic">👥</span>Karyawan</button>
+  <button id="nav-gaji" onclick="showTab('gaji')"><span class="ic">🧮</span>Gaji</button>
+  <button id="nav-slip" onclick="showTab('slip')"><span class="ic">🧾</span>Slip</button>
+  <button id="nav-lainnya" onclick="showTab('lainnya')"><span class="ic">⭐</span><span id="nav-lainnya-label">Lainnya</span></button>
+</nav>
+<div class="toast" id="toast"></div>
+<div id="print-slip"></div>
+
+<script>
+"use strict";
+var PRO = false;
+var FREE_EMP_LIMIT = 3;
+var LS_KEY = "gajisatset_v1";
+
+/* ---------- util ---------- */
+function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n) ? 0 : n; }
+function fmt(n){
+  n = Math.round(num(n));
+  var neg = n < 0; n = Math.abs(n);
+  var s = String(n), out = "";
+  while (s.length > 3){ out = "." + s.slice(-3) + out; s = s.slice(0,-3); }
+  return (neg ? "-Rp" : "Rp") + s + out;
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function monthName(d){
+  var m = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
+           "September","Oktober","November","Desember"];
+  return m[d.getMonth()] + " " + d.getFullYear();
+}
+function waNumber(raw){
+  var d = String(raw || "").replace(/[^0-9]/g,"");
+  if (!d) return "";
+  if (d.charAt(0) === "0") d = "62" + d.slice(1);
+  return d;
+}
+
+/* ---------- state ---------- */
+function defaultState(){
+  var p = { id: uid(), name: monthName(new Date()), entries: {} };
+  return {
+    settings: { businessName: "", standardWorkDays: 25 },
+    employees: [],
+    periods: [p],
+    activePeriodId: p.id,
+    kasbonGiven: {}
+  };
+}
+var state = loadState();
+function loadState(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw){
+      var s = JSON.parse(raw);
+      if (s && s.employees && s.periods && s.periods.length) return s;
+    }
+  } catch(e){}
+  return defaultState();
+}
+function saveState(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+}
+function activePeriod(){
+  for (var i = 0; i < state.periods.length; i++)
+    if (state.periods[i].id === state.activePeriodId) return state.periods[i];
+  return state.periods[0];
+}
+function empById(id){
+  for (var i = 0; i < state.employees.length; i++)
+    if (state.employees[i].id === id) return state.employees[i];
+  return null;
+}
+function blankEntry(){
+  return { days:0, overtimeHours:0, bonus:0, kasbonCut:0, otherCut:0, otherNote:"" };
+}
+function entryOf(period, empId){
+  if (!period.entries[empId]) period.entries[empId] = blankEntry();
+  return period.entries[empId];
+}
+
+/* ---------- hitungan inti ---------- */
+function calc(emp, entry, stdDays){
+  stdDays = num(stdDays) > 0 ? num(stdDays) : 25;
+  var days = num(entry.days), base, baseNote;
+  if (emp.type === "bulanan"){
+    if (days >= stdDays){ base = num(emp.baseSalary); baseNote = "bulanan penuh"; }
+    else {
+      base = Math.round(num(emp.baseSalary) * days / stdDays);
+      baseNote = "prorata " + days + "/" + stdDays + " hari";
+    }
+  } else {
+    base = Math.round(num(emp.baseSalary) * days);
+    baseNote = days + " hari x " + fmt(emp.baseSalary);
+  }
+  var meal = Math.round(num(emp.mealPerDay) * days);
+  var overtime = Math.round(num(emp.overtimeRate) * num(entry.overtimeHours));
+  var bonus = Math.round(num(entry.bonus));
+  var kasbonCut = Math.round(num(entry.kasbonCut));
+  var otherCut = Math.round(num(entry.otherCut));
+  var gross = base + meal + overtime + bonus;
+  var deductions = kasbonCut + otherCut;
+  return { days:days, base:base, baseNote:baseNote, meal:meal, overtime:overtime,
+           bonus:bonus, kasbonCut:kasbonCut, otherCut:otherCut,
+           gross:gross, deductions:deductions, net:gross - deductions };
+}
+function computeFor(empId, period){
+  var emp = empById(empId);
+  if (!emp) return null;
+  return calc(emp, entryOf(period || activePeriod(), empId), state.settings.standardWorkDays);
+}
+
+/* ---------- slip teks ---------- */
+function slipTextFor(empId, period){
+  var emp = empById(empId);
+  if (!emp) return "";
+  period = period || activePeriod();
+  var e = entryOf(period, empId);
+  var c = calc(emp, e, state.settings.standardWorkDays);
+  var lines = [];
+  lines.push("SLIP GAJI");
+  if (PRO && state.settings.businessName) lines.push(state.settings.businessName);
+  lines.push("Periode: " + period.name);
+  lines.push("Nama: " + emp.name + (emp.position ? " (" + emp.position + ")" : ""));
+  lines.push("------------------------------");
+  lines.push("Gaji pokok (" + c.baseNote + "): " + fmt(c.base));
+  if (c.meal > 0) lines.push("Uang makan (" + c.days + " hari x " + fmt(emp.mealPerDay) + "): " + fmt(c.meal));
+  if (c.overtime > 0) lines.push("Lembur (" + num(e.overtimeHours) + " jam x " + fmt(emp.overtimeRate) + "): " + fmt(c.overtime));
+  if (c.bonus > 0) lines.push("Bonus/insentif: " + fmt(c.bonus));
+  if (c.kasbonCut > 0) lines.push("Potongan kasbon: -" + fmt(c.kasbonCut));
+  if (c.otherCut > 0) lines.push("Potongan lain" + (e.otherNote ? " (" + e.otherNote + ")" : "") + ": -" + fmt(c.otherCut));
+  lines.push("------------------------------");
+  lines.push("GAJI BERSIH: " + fmt(c.net));
+  lines.push("");
+  lines.push("Terima kasih atas kerja kerasnya 🙏");
+  return lines.join("\n");
+}
+
+/* ---------- karyawan ---------- */
+var editingId = null;
+function createEmployee(data){
+  if (!PRO && state.employees.length >= FREE_EMP_LIMIT){
+    return { ok:false, error:"limit" };
+  }
+  var emp = {
+    id: uid(),
+    name: String(data.name || "").trim(),
+    position: String(data.position || "").trim(),
+    type: data.type === "bulanan" ? "bulanan" : "harian",
+    baseSalary: num(data.baseSalary),
+    mealPerDay: num(data.mealPerDay),
+    overtimeRate: num(data.overtimeRate),
+    wa: String(data.wa || "").trim()
+  };
+  if (!emp.name) return { ok:false, error:"name" };
+  state.employees.push(emp);
+  saveState();
+  return { ok:true, employee:emp };
+}
+function updateEmployee(id, data){
+  var emp = empById(id);
+  if (!emp) return { ok:false };
+  emp.name = String(data.name || "").trim() || emp.name;
+  emp.position = String(data.position || "").trim();
+  emp.type = data.type === "bulanan" ? "bulanan" : "harian";
+  emp.baseSalary = num(data.baseSalary);
+  emp.mealPerDay = num(data.mealPerDay);
+  emp.overtimeRate = num(data.overtimeRate);
+  emp.wa = String(data.wa || "").trim();
+  saveState();
+  return { ok:true, employee:emp };
+}
+function deleteEmployee(id){
+  state.employees = state.employees.filter(function(e){ return e.id !== id; });
+  state.periods.forEach(function(p){ delete p.entries[id]; });
+  delete state.kasbonGiven[id];
+  saveState();
+}
+function onTypeChange(){
+  var t = document.getElementById("f-type").value;
+  document.getElementById("f-base-label").textContent =
+    t === "bulanan" ? "Gaji pokok per bulan (Rp)" : "Gaji pokok per hari (Rp)";
+}
+function readEmpForm(){
+  return {
+    name: document.getElementById("f-name").value,
+    position: document.getElementById("f-position").value,
+    type: document.getElementById("f-type").value,
+    baseSalary: document.getElementById("f-base").value,
+    mealPerDay: document.getElementById("f-meal").value,
+    overtimeRate: document.getElementById("f-ot").value,
+    wa: document.getElementById("f-wa").value
+  };
+}
+function clearEmpForm(){
+  ["f-name","f-position","f-base","f-meal","f-ot","f-wa"].forEach(function(id){
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("f-type").value = "harian";
+  onTypeChange();
+  editingId = null;
+  document.getElementById("emp-form-title").textContent = "Tambah Karyawan";
+  document.getElementById("emp-save-btn").textContent = "Simpan Karyawan";
+  document.getElementById("emp-cancel-btn").style.display = "none";
+}
+function saveEmployeeForm(){
+  var data = readEmpForm();
+  if (!String(data.name).trim()){ toast("Isi nama karyawan dulu"); return; }
+  var res = editingId ? updateEmployee(editingId, data) : createEmployee(data);
+  if (!res.ok && res.error === "limit"){
+    toast("Versi Gratis maks 3 karyawan — upgrade Pro untuk tanpa batas");
+    showTab("lainnya");
+    return;
+  }
+  clearEmpForm();
+  renderAll();
+  toast("Karyawan tersimpan ✓");
+}
+function editEmployee(id){
+  var emp = empById(id);
+  if (!emp) return;
+  editingId = id;
+  document.getElementById("f-name").value = emp.name;
+  document.getElementById("f-position").value = emp.position;
+  document.getElementById("f-type").value = emp.type;
+  document.getElementById("f-base").value = emp.baseSalary || "";
+  document.getElementById("f-meal").value = emp.mealPerDay || "";
+  document.getElementById("f-ot").value = emp.overtimeRate || "";
+  document.getElementById("f-wa").value = emp.wa;
+  onTypeChange();
+  document.getElementById("emp-form-title").textContent = "Edit Karyawan";
+  document.getElementById("emp-save-btn").textContent = "Simpan Perubahan";
+  document.getElementById("emp-cancel-btn").style.display = "";
+  window.scrollTo(0,0);
+}
+function cancelEdit(){ clearEmpForm(); }
+function confirmDeleteEmployee(id){
+  var emp = empById(id);
+  if (!emp) return;
+  if (confirm("Hapus karyawan " + emp.name + "? Data gajinya di semua periode ikut terhapus.")){
+    deleteEmployee(id);
+    renderAll();
+    toast("Karyawan dihapus");
+  }
+}
+function renderEmployees(){
+  var note = document.getElementById("emp-limit-note");
+  note.textContent = PRO
+    ? state.employees.length + " karyawan terdaftar."
+    : state.employees.length + " dari maks " + FREE_EMP_LIMIT + " karyawan (Versi Gratis).";
+  var box = document.getElementById("emp-list");
+  if (!state.employees.length){
+    box.innerHTML = '<div class="card empty">Belum ada karyawan.<br>Tambahkan karyawan pertamamu di atas 👆</div>';
+    return;
+  }
+  box.innerHTML = state.employees.map(function(emp){
+    var salary = emp.type === "bulanan"
+      ? fmt(emp.baseSalary) + " / bulan"
+      : fmt(emp.baseSalary) + " / hari";
+    return '<div class="card">' +
+      '<div class="emp-head"><div>' +
+        '<span class="emp-name">' + esc(emp.name) + '</span>' +
+        '<span class="tag">' + (emp.type === "bulanan" ? "Bulanan" : "Harian") + '</span>' +
+        '<div class="muted">' + (emp.position ? esc(emp.position) + " • " : "") + salary +
+        (emp.mealPerDay ? " • makan " + fmt(emp.mealPerDay) + "/hari" : "") +
+        (emp.overtimeRate ? " • lembur " + fmt(emp.overtimeRate) + "/jam" : "") + '</div>' +
+        '<div data-emp-extra="' + emp.id + '"></div>' +
+      '</div></div>' +
+      '<div class="btn-row">' +
+        '<button class="btn secondary small-btn" onclick="editEmployee(\'' + emp.id + '\')">✏️ Edit</button>' +
+        '<button class="btn danger small-btn" onclick="confirmDeleteEmployee(\'' + emp.id + '\')">Hapus</button>' +
+      '</div></div>';
+  }).join("");
+}
+
+/* ---------- periode & entri gaji ---------- */
+function setEntry(empId, patch){
+  var e = entryOf(activePeriod(), empId);
+  Object.keys(patch).forEach(function(k){ e[k] = patch[k]; });
+  saveState();
+  return e;
+}
+function entryInput(empId, field, value){
+  var patch = {};
+  patch[field] = field === "otherNote" ? value : num(value);
+  setEntry(empId, patch);
+  refreshEntryCard(empId);
+  renderSummary();
+  if (typeof proRender === "function") proRender();
+}
+function renamePeriod(name){
+  activePeriod().name = name;
+  saveState();
+  if (typeof proRender === "function") proRender();
+}
+function setStdDays(v){
+  state.settings.standardWorkDays = num(v) > 0 ? num(v) : 25;
+  saveState();
+  renderEntries();
+  renderSummary();
+}
+function breakdownHTML(emp, e, c){
+  var h = '<div><span>Gaji pokok (' + esc(c.baseNote) + ')</span><span>' + fmt(c.base) + '</span></div>';
+  if (c.meal > 0) h += '<div><span>Uang makan</span><span>' + fmt(c.meal) + '</span></div>';
+  if (c.overtime > 0) h += '<div><span>Lembur</span><span>' + fmt(c.overtime) + '</span></div>';
+  if (c.bonus > 0) h += '<div><span>Bonus/insentif</span><span>' + fmt(c.bonus) + '</span></div>';
+  if (c.kasbonCut > 0) h += '<div class="minus"><span>Potongan kasbon</span><span>-' + fmt(c.kasbonCut) + '</span></div>';
+  if (c.otherCut > 0) h += '<div class="minus"><span>Potongan lain' + (e.otherNote ? " (" + esc(e.otherNote) + ")" : "") + '</span><span>-' + fmt(c.otherCut) + '</span></div>';
+  h += '<div class="total"><span>Gaji bersih</span><span>' + fmt(c.net) + '</span></div>';
+  return h;
+}
+function renderEntries(){
+  var period = activePeriod();
+  document.getElementById("period-name").value = period.name;
+  document.getElementById("std-days").value = state.settings.standardWorkDays;
+  var box = document.getElementById("entry-list");
+  if (!state.employees.length){
+    box.innerHTML = '<div class="card empty">Tambahkan karyawan dulu di tab Karyawan 👥</div>';
+    return;
+  }
+  box.innerHTML = state.employees.map(function(emp){
+    var e = entryOf(period, emp.id);
+    var c = calc(emp, e, state.settings.standardWorkDays);
+    function inp(field, label, val, ph){
+      return '<div><label>' + label + '</label>' +
+        '<input type="number" inputmode="decimal" min="0" value="' + (val || "") + '" placeholder="' + ph + '" ' +
+        'oninput="entryInput(\'' + emp.id + '\',\'' + field + '\',this.value)"></div>';
+    }
+    return '<div class="card">' +
+      '<div class="emp-head"><div><span class="emp-name">' + esc(emp.name) + '</span>' +
+      (emp.position ? '<div class="muted">' + esc(emp.position) + '</div>' : '') + '</div>' +
+      '<div class="net" id="net-' + emp.id + '">' + fmt(c.net) + '</div></div>' +
+      '<div class="row">' + inp("days","Hari masuk",e.days,"cth: 25") +
+        inp("overtimeHours","Jam lembur",e.overtimeHours,"cth: 10") + '</div>' +
+      '<div class="row">' + inp("bonus","Bonus/insentif (Rp)",e.bonus,"0") +
+        inp("kasbonCut","Potongan kasbon (Rp)",e.kasbonCut,"0") + '</div>' +
+      '<div data-kasbon-hint="' + emp.id + '"></div>' +
+      '<div class="row">' + inp("otherCut","Potongan lain (Rp)",e.otherCut,"0") +
+        '<div><label>Keterangan potongan</label>' +
+        '<input type="text" value="' + esc(e.otherNote) + '" placeholder="cth: seragam" ' +
+        'oninput="entryInput(\'' + emp.id + '\',\'otherNote\',this.value)"></div></div>' +
+      '<div class="breakdown" id="bd-' + emp.id + '">' + breakdownHTML(emp, e, c) + '</div>' +
+      '</div>';
+  }).join("");
+}
+function refreshEntryCard(empId){
+  var emp = empById(empId);
+  if (!emp) return;
+  var e = entryOf(activePeriod(), empId);
+  var c = calc(emp, e, state.settings.standardWorkDays);
+  var netEl = document.getElementById("net-" + empId);
+  var bdEl = document.getElementById("bd-" + empId);
+  if (netEl) netEl.textContent = fmt(c.net);
+  if (bdEl) bdEl.innerHTML = breakdownHTML(emp, e, c);
+}
+function periodTotals(period){
+  var t = { base:0, meal:0, overtime:0, bonus:0, kasbonCut:0, otherCut:0, net:0, count:0 };
+  state.employees.forEach(function(emp){
+    var c = calc(emp, entryOf(period, emp.id), state.settings.standardWorkDays);
+    t.base += c.base; t.meal += c.meal; t.overtime += c.overtime; t.bonus += c.bonus;
+    t.kasbonCut += c.kasbonCut; t.otherCut += c.otherCut; t.net += c.net; t.count++;
+  });
+  return t;
+}
+function renderSummary(){
+  var t = periodTotals(activePeriod());
+  document.getElementById("summary-card").innerHTML =
+    '<h2>Ringkasan ' + esc(activePeriod().name) + '</h2>' +
+    '<div class="muted">Total gaji bersih ' + t.count + ' karyawan</div>' +
+    '<div class="summary-big">' + fmt(t.net) + '</div>' +
+    '<div class="breakdown">' +
+    '<div><span>Total gaji pokok</span><span>' + fmt(t.base) + '</span></div>' +
+    '<div><span>Total uang makan</span><span>' + fmt(t.meal) + '</span></div>' +
+    '<div><span>Total lembur</span><span>' + fmt(t.overtime) + '</span></div>' +
+    '<div><span>Total bonus</span><span>' + fmt(t.bonus) + '</span></div>' +
+    '<div class="minus"><span>Total potongan kasbon</span><span>-' + fmt(t.kasbonCut) + '</span></div>' +
+    '<div class="minus"><span>Total potongan lain</span><span>-' + fmt(t.otherCut) + '</span></div>' +
+    '</div>';
+}
+
+/* ---------- slip tab ---------- */
+function renderSlipSelect(){
+  var sel = document.getElementById("slip-emp");
+  var cur = sel.value;
+  sel.innerHTML = state.employees.map(function(emp){
+    return '<option value="' + emp.id + '">' + esc(emp.name) + '</option>';
+  }).join("");
+  if (cur && empById(cur)) sel.value = cur;
+  renderSlip();
+}
+function renderSlip(){
+  var sel = document.getElementById("slip-emp");
+  var id = sel.value || (state.employees[0] && state.employees[0].id);
+  var txt = id ? slipTextFor(id) : "Tambahkan karyawan dulu di tab Karyawan.";
+  document.getElementById("slip-text").textContent = txt;
+  var waBtn = document.getElementById("slip-wa");
+  var emp = id ? empById(id) : null;
+  var phone = emp ? waNumber(emp.wa) : "";
+  if (phone){
+    waBtn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(txt);
+    waBtn.style.display = "";
+  } else {
+    waBtn.href = "#";
+    waBtn.style.display = "none";
+  }
+}
+function copyText(txt, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("Gagal menyalin — salin manual ya"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast(doneMsg); }, fallback);
+  } else fallback();
+}
+function copySlip(){
+  copyText(document.getElementById("slip-text").textContent, "Slip tersalin ✓");
+}
+
+/* ---------- umum ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.className = "toast"; }, 2600);
+}
+function showTab(name){
+  ["karyawan","gaji","slip","lainnya"].forEach(function(t){
+    document.getElementById("tab-" + t).className = "tab" + (t === name ? " active" : "");
+    document.getElementById("nav-" + t).className = t === name ? "active" : "";
+  });
+  if (name === "slip") renderSlipSelect();
+  if (name === "gaji"){ renderEntries(); renderSummary(); }
+  if (typeof proRender === "function") proRender();
+  window.scrollTo(0,0);
+}
+function renderAll(){
+  renderEmployees();
+  renderEntries();
+  renderSummary();
+  renderSlipSelect();
+  if (typeof proRender === "function") proRender();
+}
+function init(){
+  document.getElementById("nav-lainnya-label").textContent = PRO ? "Lainnya" : "Pro 🔒";
+  document.getElementById("pro-locked").style.display = PRO ? "none" : "";
+  document.getElementById("app-footer").innerHTML = PRO
+    ? "Versi Pro • Angka Satu"
+    : 'Versi Gratis — fitur lengkap di versi Pro: <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">lynk.id/angkasatoe</a>';
+  onTypeChange();
+  renderAll();
+}
+
+
+
+init();
+</script>
+</body>
+</html>

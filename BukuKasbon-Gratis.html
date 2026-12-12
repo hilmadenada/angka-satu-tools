@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Kasbon Digital — Angka Satu</title>
+<meta name="description" content="Buku piutang/kasbon digital untuk warung, toko, dan jasa Indonesia. Catat utang pelanggan, pembayaran, dan kirim pengingat WhatsApp sopan.">
+<style>
+:root{
+  --bg:#0b1226; --bg2:#101a38; --card:#16224a; --card2:#1b2a57;
+  --gold:#e8c15a; --gold2:#f5d67b; --text:#f7f3e8; --muted:#b9c2dd;
+  --line:rgba(232,193,90,.28); --green:#3ddc97; --red:#ff6b6b; --amber:#ffb84d;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,#0d1733 100%);
+  color:var(--text);min-height:100vh;padding-bottom:92px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 10px}
+header{text-align:center;padding:10px 0 4px}
+.logo{font-weight:900;letter-spacing:.14em;color:var(--gold);font-size:15px}
+.logo .a1{display:inline-block;border:2px solid var(--gold);border-radius:50%;
+  width:34px;height:34px;line-height:30px;margin-right:8px;color:var(--gold2)}
+h1{margin:8px 0 2px;font-size:27px;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.badge-pro{display:inline-block;background:var(--gold);color:#231a02;font-weight:800;
+  border-radius:999px;padding:2px 10px;font-size:12px;vertical-align:middle;margin-left:6px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.sum{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px 10px;text-align:center}
+.sum .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sum .val{font-size:19px;font-weight:800;margin-top:4px;word-break:break-word}
+.sum.danger .val{color:var(--red)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.card h2{margin:0 0 12px;font-size:18px}
+.card h3{margin:16px 0 8px;font-size:15px;color:var(--gold2)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:#0d1733;color:var(--text);font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr 1fr}.sum .val{font-size:16px}}
+button{cursor:pointer;border:none;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700}
+.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;width:100%;margin-top:14px}
+.btn:active{transform:translateY(1px)}
+.btn-small{width:auto;margin:0;padding:9px 13px;font-size:13.5px}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn-green{background:#128c4a;color:#fff}
+.btn-red{background:transparent;color:var(--red);border:1px solid rgba(255,107,107,.5)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cust{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px;margin:10px 0;background:rgba(13,23,51,.55)}
+.cust-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cust-name{font-weight:800;font-size:16.5px}
+.meta{color:var(--muted);font-size:13px;margin-top:2px;word-break:break-word}
+.sisa{font-weight:900;font-size:17px;color:var(--gold2);white-space:nowrap;text-align:right}
+.sisa small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-top:6px}
+.pill.red{background:rgba(255,107,107,.16);color:var(--red);border:1px solid rgba(255,107,107,.55)}
+.pill.green{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.5)}
+.pill.amber{background:rgba(255,184,77,.14);color:var(--amber);border:1px solid rgba(255,184,77,.5)}
+.pill.grey{background:rgba(255,255,255,.08);color:var(--muted);border:1px solid rgba(255,255,255,.2)}
+.empty{text-align:center;color:var(--muted);padding:22px 10px;line-height:1.55}
+.debt{border-top:1px dashed rgba(255,255,255,.16);padding:12px 0}
+.debt:first-of-type{border-top:none}
+.debt-top{display:flex;justify-content:space-between;gap:10px}
+.hist{font-size:13.5px;color:var(--muted);line-height:1.65}
+.hist b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--gold2)}
+.locked{text-align:center;padding:10px 4px}
+.locked .lock{font-size:34px}
+.locked ul{text-align:left;color:var(--muted);line-height:1.8;max-width:420px;margin:10px auto}
+a.btnlink{display:block;text-decoration:none;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  color:#231a02;font-weight:800;border-radius:12px;padding:13px 16px;margin-top:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+.warn{border:1px solid rgba(255,184,77,.55);background:rgba(255,184,77,.1);border-radius:12px;padding:12px;margin-top:12px}
+.panel{display:none}.panel.active{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(9,15,34,.97);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+nav button{background:none;color:var(--muted);border-radius:0;padding:11px 2px 13px;font-size:12.5px}
+nav button.active{color:var(--gold2)}
+nav .ico{display:block;font-size:19px;margin-bottom:2px}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:30;
+  background:#1e7a46;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;
+  pointer-events:none;transition:.25s;max-width:92vw;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:#b3261e}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 10px 4px;line-height:1.7}
+footer a{color:var(--gold2)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><span class="a1">A1</span>ANGKA SATU</div>
+  <h1>Buku Kasbon Digital</h1>
+  <p class="sub">Catat utang pelanggan warung, toko &amp; jasa — rapi, aman di HP kamu, tanpa internet.</p>
+</header>
+
+<!-- ============ TAB PELANGGAN ============ -->
+<section class="panel active" id="tab-pelanggan">
+  <div class="summary">
+    <div class="sum"><div class="lbl">Total Piutang</div><div class="val" id="sum-total">Rp0</div></div>
+    <div class="sum"><div class="lbl">Pelanggan Berutang</div><div class="val" id="sum-cust">0</div></div>
+    <div class="sum danger"><div class="lbl">Lewat Jatuh Tempo</div><div class="val" id="sum-overdue">0</div></div>
+  </div>
+
+  <div class="card">
+    <h2>➕ Tambah Pelanggan</h2>
+    <form id="form-customer">
+      <label for="cust-name">Nama pelanggan *</label>
+      <input id="cust-name" placeholder="cth. Bu Sari" autocomplete="off" required>
+      <div class="row">
+        <div>
+          <label for="cust-wa">Nomor WhatsApp (opsional)</label>
+          <input id="cust-wa" placeholder="cth. 081234567890" inputmode="tel" autocomplete="off">
+        </div>
+        <div>
+          <label for="cust-note">Catatan (opsional)</label>
+          <input id="cust-note" placeholder="cth. tetangga RT 03" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn" type="submit">Simpan Pelanggan</button>
+      <div id="limit-box"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>👥 Daftar Pelanggan</h2>
+    
+    <div id="customer-list"></div>
+  </div>
+
+  <div id="detail-box"></div>
+</section>
+
+<!-- ============ TAB UTANG BARU ============ -->
+<section class="panel" id="tab-utang">
+  <div class="card">
+    <h2>🧾 Catat Utang Baru</h2>
+    <form id="form-debt">
+      <label for="debt-customer">Pelanggan *</label>
+      <select id="debt-customer" required></select>
+      <label for="debt-desc">Keterangan barang / jasa *</label>
+      <input id="debt-desc" placeholder="cth. Beras 5 kg + minyak 1 L" autocomplete="off" required>
+      <div class="row">
+        <div>
+          <label for="debt-amount">Jumlah utang (Rp) *</label>
+          <input id="debt-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="cth. 150000" required>
+        </div>
+        <div>
+          <label for="debt-date">Tanggal utang *</label>
+          <input id="debt-date" type="date" required>
+        </div>
+      </div>
+      <label for="debt-due">Jatuh tempo (opsional)</label>
+      <input id="debt-due" type="date">
+      
+      <button class="btn" type="submit">Simpan Utang</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>🕘 Utang Terbaru</h2>
+    <div id="recent-debts"></div>
+  </div>
+</section>
+
+<!-- ============ TAB REKAP ============ -->
+<section class="panel" id="tab-rekap">
+  
+  
+  <div class="card locked">
+    <div class="lock">🔒</div>
+    <h2>Rekap per Periode — Fitur Pro</h2>
+    <ul>
+      <li>Rekap utang baru &amp; pembayaran masuk per bulan</li>
+      <li>Cicilan terjadwal per utang</li>
+      <li>Pencarian &amp; filter pelanggan</li>
+      <li>Ekspor CSV, backup &amp; restore data</li>
+      <li>Cetak rekap piutang</li>
+      <li>Pelanggan tanpa batas</li>
+    </ul>
+    <a class="btnlink" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro — Rp39.000 Lifetime</a>
+  </div>
+  
+</section>
+
+<!-- ============ TAB DATA ============ -->
+<section class="panel" id="tab-data">
+  
+  
+  <div class="card locked">
+    <div class="lock">🔒</div>
+    <h2>Ekspor &amp; Backup — Fitur Pro</h2>
+    <ul>
+      <li>Ekspor semua transaksi ke CSV (Excel/Sheets)</li>
+      <li>Backup data ke file JSON</li>
+      <li>Restore data saat ganti HP</li>
+      <li>Cetak rekap piutang</li>
+      <li>Pelanggan tanpa batas (Gratis maks. 10)</li>
+    </ul>
+    <a class="btnlink" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro — Rp39.000 Lifetime</a>
+    <p class="note" style="margin-top:12px">Catatan: data versi Gratis tersimpan di browser HP ini. Menghapus data browser akan menghapus catatan kasbon.</p>
+  </div>
+  
+  <div class="card">
+    <h2>ℹ️ Cara Pakai Singkat</h2>
+    <p class="note">
+      1. Tambah pelanggan di tab <b>Pelanggan</b>.<br>
+      2. Catat utang di tab <b>Utang Baru</b>.<br>
+      3. Ketuk <b>Detail</b> pada pelanggan untuk mencatat pembayaran &amp; melihat riwayat.<br>
+      4. Ketuk <b>💬 Ingatkan via WA</b> untuk mengirim pengingat sopan satu per satu (kamu yang menekan kirim di WhatsApp — bukan blast otomatis).<br>
+      5. Tambahkan file ini ke Layar Utama HP agar terasa seperti aplikasi.
+    </p>
+  </div>
+</section>
+
+<footer>Versi Gratis — fitur lengkap di versi Pro: <a href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">lynk.id/angkasatoe</a><br>Data kasbon tersimpan hanya di perangkat ini.</footer>
+</div>
+
+<nav>
+  <button data-tab="pelanggan" class="active"><span class="ico">👥</span>Pelanggan</button>
+  <button data-tab="utang"><span class="ico">🧾</span>Utang Baru</button>
+  <button data-tab="rekap"><span class="ico">📊</span>Rekap</button>
+  <button data-tab="data"><span class="ico">💾</span>Data</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+"use strict";
+var PRO = false;
+var LS_KEY = "angkaSatuBukuKasbonV1";
+var FREE_LIMIT = 10;
+var selectedCustomerId = null;
+
+function emptyState(){ return { customers: [], debts: [], payments: [] }; }
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return emptyState();
+    var s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.customers) || !Array.isArray(s.debts) || !Array.isArray(s.payments)) return emptyState();
+    return s;
+  }catch(e){ return emptyState(); }
+}
+var state = load();
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmtRp(n){
+  n = Math.round(Number(n) || 0);
+  return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+function todayISO(){
+  var d = new Date();
+  function p(x){ return (x < 10 ? "0" : "") + x; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function fmtDate(iso){
+  if(!iso) return "-";
+  var parts = String(iso).split("-");
+  if(parts.length !== 3) return String(iso);
+  var bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var m = parseInt(parts[1], 10);
+  return parseInt(parts[2], 10) + " " + (bulan[m - 1] || parts[1]) + " " + parts[0];
+}
+function uid(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+}
+function toast(msg, isErr){
+  var t = $("toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.className = "show" + (isErr ? " err" : "");
+  setTimeout(function(){ t.className = ""; }, 2600);
+}
+
+/* ---------- perhitungan ---------- */
+function customerById(id){
+  for(var i = 0; i < state.customers.length; i++)
+    if(state.customers[i].id === id) return state.customers[i];
+  return null;
+}
+function debtById(id){
+  for(var i = 0; i < state.debts.length; i++)
+    if(state.debts[i].id === id) return state.debts[i];
+  return null;
+}
+function paidForDebt(debtId){
+  var total = 0;
+  state.payments.forEach(function(p){ if(p.debtId === debtId) total += Number(p.amount) || 0; });
+  return total;
+}
+function debtBalance(debt){ return Math.max(0, (Number(debt.amount) || 0) - paidForDebt(debt.id)); }
+function customerDebts(customerId){
+  return state.debts.filter(function(d){ return d.customerId === customerId; });
+}
+function customerBalance(customerId){
+  return customerDebts(customerId).reduce(function(s, d){ return s + debtBalance(d); }, 0);
+}
+function isOverdue(debt){
+  return !!debt.due && debt.due < todayISO() && debtBalance(debt) > 0;
+}
+function debtStatus(debt){
+  if(debtBalance(debt) <= 0) return "LUNAS";
+  if(isOverdue(debt)) return "LEWAT JATUH TEMPO";
+  return "BELUM LUNAS";
+}
+function customerHasOverdue(customerId){
+  return customerDebts(customerId).some(isOverdue);
+}
+
+/* ---------- operasi data ---------- */
+function addCustomer(data){
+  data = data || {};
+  var name = String(data.name || "").trim();
+  if(!name) return { ok:false, error:"Nama pelanggan wajib diisi." };
+  if(!PRO && state.customers.length >= FREE_LIMIT)
+    return { ok:false, error:"Batas versi Gratis tercapai (maks. " + FREE_LIMIT + " pelanggan). Upgrade ke Pro untuk pelanggan tanpa batas." };
+  var c = {
+    id: uid(), name: name,
+    wa: String(data.wa || "").trim(),
+    note: String(data.note || "").trim(),
+    createdAt: todayISO()
+  };
+  state.customers.push(c);
+  save(); render();
+  return { ok:true, customer:c };
+}
+function addDebt(data){
+  data = data || {};
+  var cust = customerById(data.customerId);
+  if(!cust) return { ok:false, error:"Pilih pelanggan terlebih dahulu." };
+  var desc = String(data.desc || "").trim();
+  if(!desc) return { ok:false, error:"Keterangan barang/jasa wajib diisi." };
+  var amount = Math.round(Number(data.amount) || 0);
+  if(amount <= 0) return { ok:false, error:"Jumlah utang harus lebih dari Rp0." };
+  var d = {
+    id: uid(), customerId: cust.id,
+    date: data.date || todayISO(),
+    desc: desc, amount: amount,
+    due: data.due || ""
+  };
+  
+  state.debts.push(d);
+  save(); render();
+  return { ok:true, debt:d };
+}
+function addPayment(data){
+  data = data || {};
+  var debt = debtById(data.debtId);
+  if(!debt) return { ok:false, error:"Utang tidak ditemukan." };
+  var amount = Math.round(Number(data.amount) || 0);
+  if(amount <= 0) return { ok:false, error:"Jumlah pembayaran harus lebih dari Rp0." };
+  var sisa = debtBalance(debt);
+  if(sisa <= 0) return { ok:false, error:"Utang ini sudah LUNAS." };
+  if(amount > sisa) return { ok:false, error:"Pembayaran melebihi sisa utang (" + fmtRp(sisa) + ")." };
+  var p = {
+    id: uid(), debtId: debt.id, customerId: debt.customerId,
+    date: data.date || todayISO(), amount: amount,
+    note: String(data.note || "").trim()
+  };
+  state.payments.push(p);
+  save(); render();
+  return { ok:true, payment:p, balance: debtBalance(debt), status: debtStatus(debt) };
+}
+function deleteCustomer(id){
+  state.customers = state.customers.filter(function(c){ return c.id !== id; });
+  state.debts = state.debts.filter(function(d){ return d.customerId !== id; });
+  state.payments = state.payments.filter(function(p){ return p.customerId !== id; });
+  if(selectedCustomerId === id) selectedCustomerId = null;
+  save(); render();
+}
+function deleteDebt(id){
+  state.debts = state.debts.filter(function(d){ return d.id !== id; });
+  state.payments = state.payments.filter(function(p){ return p.debtId !== id; });
+  save(); render();
+}
+function deletePayment(id){
+  state.payments = state.payments.filter(function(p){ return p.id !== id; });
+  save(); render();
+}
+
+/* ---------- pengingat WhatsApp (manual, satu-satu) ---------- */
+function waNumber(raw){
+  var d = String(raw || "").replace(/\D/g, "");
+  if(!d) return "";
+  if(d.indexOf("62") === 0) return d;
+  if(d.indexOf("0") === 0) return "62" + d.slice(1);
+  if(d.indexOf("8") === 0) return "62" + d;
+  return d;
+}
+function waMessage(customerId){
+  var c = customerById(customerId);
+  if(!c) return "";
+  var open = customerDebts(customerId).filter(function(d){ return debtBalance(d) > 0; });
+  var lines = open.map(function(d){
+    return "• " + d.desc + " (" + fmtDate(d.date) + ") — sisa " + fmtRp(debtBalance(d)) +
+      (d.due ? ", jatuh tempo " + fmtDate(d.due) : "");
+  });
+  return "Assalamu'alaikum Kak " + c.name + ", semoga sehat selalu. " +
+    "Izin mengingatkan catatan kasbon di tempat kami, sisa totalnya " +
+    fmtRp(customerBalance(customerId)) + " dengan rincian:\n" +
+    lines.join("\n") +
+    "\nApabila sudah ada waktu, mohon dibantu pembayarannya ya Kak. " +
+    "Kalau ada yang kurang sesuai, silakan kabari kami. Terima kasih banyak 🙏";
+}
+function waLink(customerId){
+  var c = customerById(customerId);
+  if(!c) return "";
+  var num = waNumber(c.wa);
+  if(!num) return "";
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage(customerId));
+}
+
+
+
+function applyFilters(list){ return list; }
+
+
+/* ---------- tampilan ---------- */
+function statusPill(debt){
+  var st = debtStatus(debt);
+  if(st === "LUNAS") return '<span class="pill green">LUNAS</span>';
+  if(st === "LEWAT JATUH TEMPO") return '<span class="pill red">LEWAT JATUH TEMPO</span>';
+  return '<span class="pill amber">BELUM LUNAS</span>';
+}
+function renderSummary(){
+  var total = 0, berutang = 0, overdueCount = 0;
+  state.customers.forEach(function(c){
+    var bal = customerBalance(c.id);
+    total += bal;
+    if(bal > 0) berutang++;
+  });
+  state.debts.forEach(function(d){ if(isOverdue(d)) overdueCount++; });
+  $("sum-total").textContent = fmtRp(total);
+  $("sum-cust").textContent = String(berutang);
+  $("sum-overdue").textContent = String(overdueCount);
+}
+function renderLimitBox(){
+  var box = $("limit-box");
+  if(!box) return;
+  if(!PRO && state.customers.length >= FREE_LIMIT){
+    box.innerHTML = '<div class="warn">Batas versi Gratis tercapai (' + FREE_LIMIT +
+      ' pelanggan). Data yang ada tetap bisa dipakai; untuk menambah pelanggan lagi, upgrade ke Pro (tanpa batas).' +
+      '<a class="btnlink" href="https://lynk.id/angkasatoe" target="_blank" rel="noopener">Upgrade ke Pro — Rp39.000 Lifetime</a></div>';
+  }else if(!PRO){
+    box.innerHTML = '<p class="note">Versi Gratis: ' + state.customers.length + ' dari maks. ' +
+      FREE_LIMIT + ' pelanggan.</p>';
+  }else{
+    box.innerHTML = "";
+  }
+}
+function renderCustomerSelect(){
+  var sel = $("debt-customer");
+  if(!sel) return;
+  var current = sel.value;
+  sel.innerHTML = state.customers.length
+    ? state.customers.map(function(c){
+        return '<option value="' + esc(c.id) + '">' + esc(c.name) +
+               " — sisa " + fmtRp(customerBalance(c.id)) + "</option>";
+      }).join("")
+    : '<option value="">— tambah pelanggan dulu —</option>';
+  if(current && customerById(current)) sel.value = current;
+}
+function renderCustomers(){
+  var box = $("customer-list");
+  if(!box) return;
+  if(!state.customers.length){
+    box.innerHTML = '<div class="empty">Belum ada pelanggan.<br>Tambahkan pelanggan pertama di formulir di atas, lalu catat utangnya di tab <b>Utang Baru</b>.</div>';
+    return;
+  }
+  var list = applyFilters(state.customers.slice().sort(function(a, b){
+    return customerBalance(b.id) - customerBalance(a.id);
+  }));
+  if(!list.length){
+    box.innerHTML = '<div class="empty">Tidak ada pelanggan yang cocok dengan pencarian/filter.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(c){
+    var bal = customerBalance(c.id);
+    var pill = bal <= 0
+      ? '<span class="pill green">TIDAK BERUTANG</span>'
+      : (customerHasOverdue(c.id)
+          ? '<span class="pill red">ADA YANG LEWAT JATUH TEMPO</span>'
+          : '<span class="pill amber">BELUM LUNAS</span>');
+    var waBtn = (bal > 0 && waNumber(c.wa))
+      ? '<a class="btnlink btn-small" style="display:inline-block;margin:0;background:#128c4a;color:#fff" target="_blank" rel="noopener" href="' + esc(waLink(c.id)) + '">💬 Ingatkan via WA</a>'
+      : "";
+    return '<div class="cust"><div class="cust-head"><div>' +
+      '<div class="cust-name">' + esc(c.name) + "</div>" +
+      '<div class="meta">' + (c.wa ? "WA " + esc(c.wa) : "Nomor WA belum diisi") +
+      (c.note ? " • " + esc(c.note) : "") + "</div>" + pill +
+      '</div><div class="sisa"><small>SISA UTANG</small>' + fmtRp(bal) + "</div></div>" +
+      '<div class="actions">' +
+      '<button class="btn-small btn-ghost" onclick="Kasbon.ui.detail(\'' + c.id + '\')">Detail &amp; Bayar</button>' +
+      '<button class="btn-small btn-ghost" onclick="Kasbon.ui.newDebt(\'' + c.id + '\')">+ Utang</button>' +
+      waBtn +
+      "</div></div>";
+  }).join("");
+}
+function renderDetail(){
+  var box = $("detail-box");
+  if(!box) return;
+  var c = selectedCustomerId ? customerById(selectedCustomerId) : null;
+  if(!c){ box.innerHTML = ""; return; }
+  var debts = customerDebts(c.id).slice().sort(function(a, b){
+    return a.date < b.date ? 1 : -1;
+  });
+  var bal = customerBalance(c.id);
+  var waBtn = (bal > 0 && waNumber(c.wa))
+    ? '<a class="btnlink" style="background:#128c4a;color:#fff" target="_blank" rel="noopener" href="' + esc(waLink(c.id)) + '">💬 Kirim Pengingat WhatsApp</a>'
+    : (bal > 0 ? '<p class="note">Isi nomor WA pelanggan untuk memakai pengingat WhatsApp.</p>' : "");
+  var debtHtml = debts.length ? debts.map(function(d){
+    var paid = paidForDebt(d.id), sisa = debtBalance(d);
+    var planHtml = "";
+    
+    var payHtml = sisa > 0
+      ? '<div class="row" style="margin-top:8px"><div>' +
+        '<label>Bayar (Rp)</label><input id="pay-amount-' + d.id + '" type="number" min="1" inputmode="numeric" placeholder="cth. 50000"></div>' +
+        '<div><label>Tanggal bayar</label><input id="pay-date-' + d.id + '" type="date" value="' + todayISO() + '"></div></div>' +
+        '<div class="actions"><button class="btn-small" style="background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02" onclick="Kasbon.ui.pay(\'' + d.id + '\')">Catat Pembayaran</button>' +
+        '<button class="btn-small btn-ghost" onclick="Kasbon.ui.payFull(\'' + d.id + '\')">Bayar Lunas ' + fmtRp(sisa) + "</button></div>"
+      : "";
+    return '<div class="debt"><div class="debt-top"><div><b>' + esc(d.desc) + "</b>" +
+      '<div class="meta">' + fmtDate(d.date) +
+      (d.due ? " • jatuh tempo " + fmtDate(d.due) : "") + "</div>" + statusPill(d) +
+      '</div><div class="sisa"><small>SISA</small>' + fmtRp(sisa) + "</div></div>" +
+      '<div class="meta">Utang ' + fmtRp(d.amount) + " • sudah dibayar " + fmtRp(paid) + "</div>" +
+      planHtml + payHtml +
+      '<div class="actions"><button class="btn-small btn-red" onclick="Kasbon.ui.deleteDebt(\'' + d.id + '\')">Hapus Catatan Utang</button></div></div>';
+  }).join("") : '<div class="empty">Belum ada catatan utang untuk pelanggan ini.</div>';
+
+  var events = [];
+  debts.forEach(function(d){ events.push({ date:d.date, html:"🧾 <b>Utang</b> " + esc(d.desc) + " — " + fmtRp(d.amount) }); });
+  state.payments.filter(function(p){ return p.customerId === c.id; }).forEach(function(p){
+    var d = debtById(p.debtId);
+    events.push({ date:p.date, html:"✅ <b>Bayar</b> " + fmtRp(p.amount) +
+      (d ? " untuk " + esc(d.desc) : "") +
+      ' <button class="btn-small btn-red" style="padding:2px 8px" onclick="Kasbon.ui.deletePayment(\'' + p.id + '\')">hapus</button>' });
+  });
+  events.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  var histHtml = events.length
+    ? events.map(function(e){ return "<div>" + fmtDate(e.date) + " — " + e.html + "</div>"; }).join("")
+    : "Belum ada transaksi.";
+
+  box.innerHTML = '<div class="card" id="detail-card"><h2>👤 ' + esc(c.name) + "</h2>" +
+    '<p class="note">' + (c.wa ? "WA " + esc(c.wa) + " • " : "") +
+    (c.note ? esc(c.note) + " • " : "") + "Total sisa utang: <b>" + fmtRp(bal) + "</b></p>" +
+    waBtn +
+    "<h3>Catatan Utang</h3>" + debtHtml +
+    "<h3>Riwayat Transaksi</h3><div class=\"hist\">" + histHtml + "</div>" +
+    '<div class="actions"><button class="btn-small btn-red" onclick="Kasbon.ui.deleteCustomer(\'' + c.id + '\')">Hapus Pelanggan &amp; Semua Catatannya</button></div></div>';
+}
+function renderRecent(){
+  var box = $("recent-debts");
+  if(!box) return;
+  var debts = state.debts.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 10);
+  box.innerHTML = debts.length ? debts.map(function(d){
+    var c = customerById(d.customerId);
+    return '<div class="debt"><div class="debt-top"><div><b>' + esc(d.desc) + "</b>" +
+      '<div class="meta">' + esc(c ? c.name : "-") + " • " + fmtDate(d.date) + "</div>" + statusPill(d) +
+      '</div><div class="sisa"><small>SISA</small>' + fmtRp(debtBalance(d)) + "</div></div></div>";
+  }).join("") : '<div class="empty">Belum ada utang tercatat.</div>';
+}
+function render(){
+  renderSummary();
+  renderLimitBox();
+  renderCustomerSelect();
+  renderCustomers();
+  renderDetail();
+  renderRecent();
+  
+}
+
+/* ---------- interaksi ---------- */
+function showTab(name){
+  ["pelanggan","utang","rekap","data"].forEach(function(t){
+    var panel = $("tab-" + t);
+    if(panel) panel.className = "panel" + (t === name ? " active" : "");
+  });
+  var btns = document.querySelectorAll("nav button[data-tab]");
+  for(var i = 0; i < btns.length; i++)
+    btns[i].className = btns[i].getAttribute("data-tab") === name ? "active" : "";
+  if(typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
+}
+var ui = {
+  detail: function(id){
+    selectedCustomerId = id;
+    renderDetail();
+    var el = $("detail-card");
+    if(el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth" });
+  },
+  newDebt: function(id){
+    showTab("utang");
+    var sel = $("debt-customer");
+    if(sel) sel.value = id;
+    var desc = $("debt-desc");
+    if(desc && desc.focus) desc.focus();
+  },
+  pay: function(debtId){
+    var amtEl = $("pay-amount-" + debtId), dateEl = $("pay-date-" + debtId);
+    var res = addPayment({ debtId: debtId,
+      amount: amtEl ? amtEl.value : 0,
+      date: dateEl && dateEl.value ? dateEl.value : todayISO() });
+    if(!res.ok){ toast(res.error, true); return; }
+    toast(res.status === "LUNAS" ? "🎉 LUNAS! Terima kasih." :
+      "Pembayaran tercatat. Sisa " + fmtRp(res.balance) + ".");
+  },
+  payFull: function(debtId){
+    var d = debtById(debtId);
+    if(!d) return;
+    var res = addPayment({ debtId: debtId, amount: debtBalance(d), date: todayISO() });
+    if(!res.ok){ toast(res.error, true); return; }
+    toast("🎉 LUNAS! Terima kasih.");
+  },
+  deleteCustomer: function(id){
+    var c = customerById(id);
+    if(typeof confirm === "function" &&
+       !confirm("Hapus pelanggan " + (c ? c.name : "") + " beserta semua catatan utang & pembayarannya?")) return;
+    deleteCustomer(id);
+    toast("Pelanggan dihapus.");
+  },
+  deleteDebt: function(id){
+    if(typeof confirm === "function" && !confirm("Hapus catatan utang ini beserta pembayarannya?")) return;
+    deleteDebt(id);
+    toast("Catatan utang dihapus.");
+  },
+  deletePayment: function(id){
+    if(typeof confirm === "function" && !confirm("Hapus catatan pembayaran ini?")) return;
+    deletePayment(id);
+    toast("Pembayaran dihapus.");
+  }
+  
+};
+
+function init(){
+  var debtDate = $("debt-date");
+  if(debtDate && !debtDate.value) debtDate.value = todayISO();
+
+  var navBtns = document.querySelectorAll("nav button[data-tab]");
+  for(var i = 0; i < navBtns.length; i++){
+    (function(btn){
+      btn.addEventListener("click", function(){ showTab(btn.getAttribute("data-tab")); });
+    })(navBtns[i]);
+  }
+
+  var fc = $("form-customer");
+  if(fc) fc.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var res = addCustomer({ name: $("cust-name").value, wa: $("cust-wa").value, note: $("cust-note").value });
+    if(!res.ok){ toast(res.error, true); renderLimitBox(); return; }
+    $("cust-name").value = ""; $("cust-wa").value = ""; $("cust-note").value = "";
+    selectedCustomerId = res.customer.id;
+    render();
+    toast("Pelanggan " + res.customer.name + " tersimpan.");
+  });
+
+  var fd = $("form-debt");
+  if(fd) fd.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var data = {
+      customerId: $("debt-customer").value,
+      desc: $("debt-desc").value,
+      amount: $("debt-amount").value,
+      date: $("debt-date").value || todayISO(),
+      due: $("debt-due").value || ""
+    };
+    
+    var res = addDebt(data);
+    if(!res.ok){ toast(res.error, true); return; }
+    $("debt-desc").value = ""; $("debt-amount").value = ""; $("debt-due").value = "";
+    
+    selectedCustomerId = res.debt.customerId;
+    render();
+    showTab("pelanggan");
+    toast("Utang tercatat: " + fmtRp(res.debt.amount) + ".");
+  });
+
+  
+
+  render();
+}
+
+var Kasbon = {
+  PRO: PRO,
+  addCustomer: addCustomer, addDebt: addDebt, addPayment: addPayment,
+  deleteCustomer: deleteCustomer, deleteDebt: deleteDebt, deletePayment: deletePayment,
+  customerBalance: customerBalance, debtBalance: debtBalance, debtStatus: debtStatus,
+  paidForDebt: paidForDebt, isOverdue: isOverdue,
+  waNumber: waNumber, waMessage: waMessage, waLink: waLink,
+  fmtRp: fmtRp, fmtDate: fmtDate, todayISO: todayISO,
+  getState: function(){ return state; },
+  ui: ui
+  
+};
+if(typeof window !== "undefined") window.Kasbon = Kasbon;
+init();
+</script>
+</body>
+</html>
